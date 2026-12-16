@@ -1,0 +1,5 @@
+# Cisel en ligne : la page et le service worker toujours frais
+AddType application/manifest+json .webmanifest
+<FilesMatch "\.(html|js|webmanifest)$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>

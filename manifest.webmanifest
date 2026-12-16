@@ -1,11 +1,12 @@
 {
   "name": "Cisel",
   "short_name": "Cisel",
-  "description": "Découpage technique, plan au sol, plan de travail, rapport de script",
   "lang": "fr",
+  "description": "Découpage technique, plan au sol, dépouillement, plan de travail et rapport de script.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "icons": [
@@ -18,12 +19,6 @@
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ]
 }
