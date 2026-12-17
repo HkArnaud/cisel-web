@@ -629,7 +629,7 @@ html.ro select:disabled{background-image:none!important;padding-right:6px}
 /* enregistrement réussi */
 button.ic.sv.svok{background:#1f9d55!important;color:#fff!important}
 /* états vides */
-.gemp{grid-column:1/-1;margin:0;padding:18px 12px;text-align:center;color:var(--mut);font-size:14px;border-bottom:1px solid var(--line)}
+.grid:has(>.gemp)>.hd{display:none}.gemp{grid-column:1/-1;margin:0;padding:18px 12px;text-align:center;color:var(--mut);font-size:14px;border-bottom:1px solid var(--line)}
 .demp{margin:8px 8px 0;padding:12px;border:1px dashed #cfcac0;border-radius:8px;text-align:center;color:var(--mut);font-size:13px;background:var(--bg)}
 /* présence des comédiens : une ligne de temps par rôle */
 .plg{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 12px 4px;font-size:13px;color:var(--mut)}.plg span{display:inline-flex;align-items:center;gap:6px}
@@ -854,7 +854,7 @@ html.atelier .seq{background:var(--paper);box-shadow:0 0 0 1px var(--line),0 14p
 html.atelier .seq>.seqh{border-radius:12px 12px 0 0}html.atelier .seq.fold>.seqh{border-radius:12px}html.atelier .seq>:last-child:not(.seqh){border-bottom-left-radius:12px;border-bottom-right-radius:12px}
 html.atelier .seqh{box-shadow:none;background:linear-gradient(90deg,var(--sb,#ECE8DF),#EDE9E1);padding-left:12px}
 html.atelier .seqh::before{content:"";width:22px;height:22px;flex:none;order:-1;background:linear-gradient(160deg,color-mix(in oklab,var(--tc,#B9B2A4) 78%,#8C7B6B),color-mix(in oklab,var(--tc,#B9B2A4) 45%,var(--tb,#E4DFD3)))}
-html.atelier .sv{background:#B8452E}
+html.atelier .sv:not(.clean){background:#F6DED4;color:#A8432C;box-shadow:inset 0 0 0 1px #EBC3B4}html.atelier .sv:not(.clean):hover{background:#F1D1C4;filter:none}html.atelier.nuit .sv:not(.clean){background:#4A2E26;color:#F2A097;box-shadow:inset 0 0 0 1px #6A3E33}html.atelier.nuit .sv:not(.clean):hover{background:#563429}
 /* pastilles de personnages : dégradé doux */
 html.atelier .who{background:linear-gradient(120deg,color-mix(in srgb,currentColor 24%,#F7F5F0),color-mix(in srgb,currentColor 7%,#F1EEE7))}
 /* lignes de plans : une ligne sur deux teintée papier, numéro de plan en pastille dégradée */
@@ -1113,7 +1113,7 @@ function solRecCheck(){$('solrec')?.remove();const L=solLost();if(!L.length)retu
   $('app').insertAdjacentHTML('beforebegin','<div id="solrec" class="wrap solrec" role="alert"><span>Les plans au sol de '+L.length+' séquence'+(L.length>1?'s':'')+' manquent ici, alors qu’ils sont dans la dernière version enregistrée.</span><button class="pri" id="solrecOk">Récupérer les plans au sol</button><button id="solrecNo">Ignorer</button></div>');
   $('solrecOk').onclick=()=>{const M=solLost();snap(true);M.forEach(([q,sol])=>{q.sol=JSON.parse(JSON.stringify(sol))});touched();$('solrec')?.remove();render();setEtat(M.length+' plan'+(M.length>1?'s':'')+' au sol récupéré'+(M.length>1?'s':'')+'. Pense à enregistrer.')};
   $('solrecNo').onclick=()=>$('solrec')?.remove()}
-function boot(h){if(h&&h.seqs)S=h;uiApply();render();setTimeout(solRecCheck,0);setEtat(dirty?'Brouillon non enregistré récupéré dans ce navigateur.':'')}
+function boot(h){if(h&&h.seqs)S=h;uiApply();render();setTimeout(solRecCheck,0);setEtat('');if(dirty)setTimeout(()=>toastI('Brouillon non enregistré récupéré dans ce navigateur.'),400)}
 if(hot?.snapshot)hot.snapshot(()=>S);
 // --- modèle
 function info(q){const num={},order=[];for(const r of q.rows){if(!(r.p in num)){num[r.p]=order.length+1;order.push(r.p)}}return{num,order}}
@@ -3447,6 +3447,7 @@ let miniRaf=0;window.addEventListener('scroll',()=>{if(miniRaf)return;miniRaf=re
 // suppression : petit bandeau avec « Annuler »
 let toastEl=null,toastT=0;
 function toastHide(){clearTimeout(toastT);if(toastEl)toastEl.hidden=true}
+function toastI(msg){toastU(msg);toastEl.innerHTML='<span>'+esc(msg)+'</span><button type="button" class="tx" aria-label="Fermer">×</button>';clearTimeout(toastT);toastT=setTimeout(toastHide,5000)}
 function toastU(msg){if(!toastEl){toastEl=document.createElement('div');toastEl.className='toast';toastEl.setAttribute('role','status');document.body.appendChild(toastEl);
     toastEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u&&hist.length===+toastEl.dataset.hl)undo();toastHide()})}
   toastEl.dataset.hl=hist.length;toastEl.innerHTML='<span>'+esc(msg)+'</span><button type="button" data-u="1">Annuler</button><button type="button" class="tx" aria-label="Fermer">×</button>';toastEl.hidden=false;clearTimeout(toastT);toastT=setTimeout(toastHide,7000)}
