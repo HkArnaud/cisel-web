@@ -833,13 +833,22 @@ html.atelier body{background:var(--bg)!important;color:var(--ink)!important}
 html.atelier header.wrap{border-bottom:0}
 html.atelier header .tools,html.atelier .tools{box-shadow:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 /* onglets de vue : pastilles */
-html.atelier .tabs{background:transparent;border:0;box-shadow:none;outline:0;gap:6px;border-radius:0;overflow:visible}
+html.atelier .tools{align-items:flex-end;padding-bottom:0}
+html.atelier .tools>:not(.tabs){margin-bottom:7px}
+html.atelier .tabs{background:transparent;border:0;box-shadow:none;outline:0;gap:4px;border-radius:0;padding:0;overflow:visible;align-self:flex-end;margin-bottom:-1px;position:relative;z-index:1}
 html.atelier .tabs::after{display:none}
-html.atelier .tabs button{border-radius:999px;border:1px solid var(--line);background:transparent;min-height:38px}
-html.atelier .tabs button+button{border-left:1px solid var(--line)}
+html.atelier .tabs button,html.atelier .tabs button+button{border:1px solid #E0DBD0;border-bottom:0;border-radius:10px 10px 0 0;background:#ECE8DF;min-height:38px;padding:0 14px 1px 8px;color:#5E5A51;gap:8px;transition:background-color .2s,color .2s}
 html.atelier .tabs>button::after{content:none!important;display:none!important}
-html.atelier .tabs>button:first-child,html.atelier .tabs>button:last-child{border-radius:999px}
-html.atelier .tabs button[aria-pressed=true]{background:#23221F;color:#F1EEE7;border-color:#23221F}
+html.atelier .tabs>button:first-child,html.atelier .tabs>button:last-child{border-radius:10px 10px 0 0}
+html.atelier .tabs button:not([aria-pressed=true]):not(:disabled):hover{background:#F1EEE7;color:#23221F}
+html.atelier .tabs button[aria-pressed=true]{background:var(--bg);color:#23221F;font-weight:600;min-height:42px;padding-bottom:2px;box-shadow:0 -6px 12px -10px rgba(60,50,30,.35)}
+html.atelier .tabs .tic{display:block;width:22px;height:22px;padding:4px;box-sizing:border-box;border-radius:6px;opacity:1;background:var(--tabc);color:var(--tabi);filter:saturate(.75) opacity(.8);transition:background-color .2s,color .2s}
+html.atelier .tabs button[aria-pressed=true] .tic,html.atelier .tabs button:not(:disabled):hover .tic{filter:none}
+html.atelier #vDec{--tabc:#F5D9A0;--tabi:#6B4E14}
+html.atelier #vPl{--tabc:#9CC3CF;--tabi:#1F4A57}
+html.atelier #vSol{--tabc:#B5DBBF;--tabi:#24533A}
+html.atelier #vDep{--tabc:#F2A097;--tabi:#6E2A22}
+html.atelier #vTdt{--tabc:#A493B9;--tabi:#3A2C52}
 /* séquences : fiche papier, carré de couleur selon INT/EXT et JOUR/NUIT/SOIR, même sans « Couleurs » */
 html.atelier .seq{background:var(--paper);box-shadow:0 0 0 1px var(--line),0 14px 28px -22px rgba(60,50,30,.4);border-radius:12px}
 html.atelier .seq>.seqh{border-radius:12px 12px 0 0}html.atelier .seq.fold>.seqh{border-radius:12px}html.atelier .seq>:last-child:not(.seqh){border-bottom-left-radius:12px;border-bottom-right-radius:12px}
@@ -874,7 +883,10 @@ html.atelier .seq,html.atelier .card{animation:atelierGlisse .4s cubic-bezier(.2
 html.atelier.nuit{--bg:#1B1C19;--ink:#ECE8DF;--mut:#A39F94;--line:#34352F;--soft:#24251F;--bar:#2A2B25;--barink:#ECE8DF;--acc:#E07A5F;--paper:#20211D;--field:#2E2F29;background:#1B1C19!important}
 
 html.atelier.nuit .seqh,html.atelier.nuit .dayh{background:linear-gradient(90deg,#2E2F28,#20211D);color:#ECE8DF}
-html.atelier.nuit .tabs button[aria-pressed=true]{background:#ECE8DF;color:#1B1C19;border-color:#ECE8DF}
+html.atelier.nuit .tabs button,html.atelier.nuit .tabs button+button{background:#24251F;border-color:#34352E}
+html.atelier.nuit .tabs button{color:#B9B4A8}
+html.atelier.nuit .tabs button:not([aria-pressed=true]):not(:disabled):hover{background:#2A2B25;color:#ECE8DF}
+html.atelier.nuit .tabs button[aria-pressed=true]{background:var(--bg);color:#F1EEE7;box-shadow:none}
 html.atelier.nuit .who{background:linear-gradient(120deg,color-mix(in srgb,currentColor 30%,#20211D),color-mix(in srgb,currentColor 12%,#1B1C19))}
 html.atelier.nuit .grid:not(.fi) .ret>.c:nth-child(1){background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 36%,#20211D),color-mix(in srgb,var(--pc) 31%,#20211D))}
 html.atelier.nuit .grid:not(.fi) .ret>.c:nth-child(2){background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 31%,#20211D),color-mix(in srgb,var(--pc) 26%,#20211D))}
@@ -948,6 +960,15 @@ html.atelier .tdt .tr:has(+.tps){border-bottom-color:transparent;border-radius:1
 html.atelier .tdt .tr+.tps{margin:0 8px;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;background:linear-gradient(180deg,var(--bg),var(--soft) 48px);box-shadow:0 10px 22px -20px rgba(60,50,30,.45)}
 html.atelier .tdt .tr+.tps::before{content:"";position:absolute;left:14px;right:14px;top:0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 html.atelier .tdt .tps .tt{border-top-color:color-mix(in srgb,var(--line) 70%,transparent)}
+/* onglets classeur : un trait sous les onglets inactifs, pour garder l'effet même quand la barre passe sur deux lignes */
+html.atelier .tabs button:not([aria-pressed=true]){box-shadow:inset 0 -1px 0 #E0DBD0}
+html.atelier.nuit .tabs button:not([aria-pressed=true]){box-shadow:inset 0 -1px 0 #34352E}
+/* onglets : pas de trait ; la pastille ne prend sa couleur qu'au survol et sur l'onglet actif */
+html.atelier .tabs button::before{display:none}
+html.atelier .tabs button:not([aria-pressed=true]) .tic{background:#E0DBD0;color:#7A766C;filter:none;transform:none}
+html.atelier .tabs button:not([aria-pressed=true]):not(:disabled):is(:hover,:focus-visible) .tic{background:var(--tabc);color:var(--tabi)}
+html.atelier.nuit .tabs button:not([aria-pressed=true]) .tic{background:#34352E;color:#9A958A}
+html.atelier.nuit .tabs button:not([aria-pressed=true]):not(:disabled):is(:hover,:focus-visible) .tic{background:var(--tabc);color:var(--tabi)}
 
 }
 </style>
