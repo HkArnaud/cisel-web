@@ -868,6 +868,7 @@ html.atelier .grid:not(.fi) .ret>.c:nth-child(6){background:linear-gradient(90de
 html.atelier .grid:not(.fi) .ret>.c:nth-child(7){background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 11%,#FFFEFB),color-mix(in srgb,var(--pc) 8%,#FFFEFB))}
 html.atelier .grid:not(.fi) .ret>.c:nth-child(8){background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 8%,#FFFEFB),color-mix(in srgb,var(--pc) 6%,#FFFEFB))}
 html.atelier select.pl{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23151515' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),linear-gradient(135deg,var(--pc),color-mix(in srgb,var(--pc) 40%,#F7F5F0))!important;background-size:11px,100% 100%!important;background-position:right 4px center,0 0!important;background-repeat:no-repeat!important;border-radius:8px!important;box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--pc) 55%,transparent)!important}
+html.atelier .chip{background:linear-gradient(135deg,var(--pc),color-mix(in srgb,var(--pc) 40%,#F7F5F0));box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--pc) 55%,transparent)}html.atelier .chip:hover{border-color:color-mix(in srgb,var(--pc) 70%,#151515)}
 /* cartes « Par axe » : feuille papier, bandeau de couleur en dégradé */
 html.atelier .card{border:0;border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 24%,#FFFEFB),#FFFEFB 96px);box-shadow:0 0 0 1px var(--line),0 14px 28px -22px rgba(60,50,30,.4)}
 html.atelier .card.done{background:linear-gradient(180deg,color-mix(in srgb,#7A8450 30%,#F7F5F0),#F8F8F2 96px)}
@@ -1447,22 +1448,22 @@ const wraps=()=>document.querySelectorAll('.wrap');
 function toggleSc(){const on=!showSc;editSc=null;try{localStorage.setItem('decoupage-sc',on?'1':'0')}catch(e){}
   if(view==='sol'&&document.querySelector('.sol')){showSc=on;const so=document.querySelector('.sol'),b=$('vSc'),t=(on?'Masquer le scénario':'Afficher le scénario sur le côté')+kS(scKey());b.setAttribute('aria-pressed',on);b.dataset.tip=t;b.setAttribute('aria-label',t);if(on)solScPaint();so.classList.toggle('scon',on);return}
   if(calm()||view==='tdt'||view==='sol'){showSc=on;render();return}
-  const vis=secs().filter(onScreen).map(s=>s.dataset.q),w0=[...wraps()].map(w=>w.getBoundingClientRect().width);
+  const vis=secs().filter(onScreen).map(s=>s.dataset.q),w0=[...wraps()].map(w=>w.getBoundingClientRect().width/zf());
   if(on){showSc=true;render();
-    const w1=[...wraps()].map(w=>w.getBoundingClientRect().width);
+    const w1=[...wraps()].map(w=>w.getBoundingClientRect().width/zf());
     wraps().forEach((w,i)=>{if(Math.abs(w0[i]-w1[i])>1)w.animate([{maxWidth:w0[i]+'px'},{maxWidth:w1[i]+'px'}],{duration:DUR,easing:EZ})});
     for(const id of vis){const s=sec(id),b=s?.querySelector('.body'),as=s?.querySelector('.scn');if(!b||!as||getComputedStyle(b).display!=='grid')continue;
-      const aw=as.getBoundingClientRect().width;s.classList.add('anim');as.style.width=aw+'px';
+      const aw=as.getBoundingClientRect().width/zf();s.classList.add('anim');as.style.width=aw+'px';
       const a=b.animate([{gridTemplateColumns:'minmax(0px, 1fr) 0px',columnGap:'0px'},{gridTemplateColumns:'minmax(0px, 1fr) '+aw+'px',columnGap:getComputedStyle(b).columnGap}],{duration:DUR,easing:EZ});
       as.animate([{opacity:0,transform:'translateX(40px)'},{opacity:1,transform:'none'}],{duration:DUR,easing:EZ});
       once(a,()=>{s.classList.remove('anim');as.style.width=''})}
     lock(DUR);return}
   // fermeture : on anime l'état actuel, puis on retire le panneau
   const nw=parseFloat(getComputedStyle(document.querySelector('.wrap')).maxWidth)||0;let last=null;
-  document.body.classList.remove('wide');const w1=[...wraps()].map(w=>w.getBoundingClientRect().width);document.body.classList.add('wide');
+  document.body.classList.remove('wide');const w1=[...wraps()].map(w=>w.getBoundingClientRect().width/zf());document.body.classList.add('wide');
   wraps().forEach((w,i)=>{if(Math.abs(w0[i]-w1[i])>1)last=w.animate([{maxWidth:w0[i]+'px'},{maxWidth:w1[i]+'px'}],{duration:DUR*.9,easing:EZ,fill:'forwards'})});
   for(const id of vis){const s=sec(id),b=s?.querySelector('.body'),as=s?.querySelector('.scn');if(!b||!as||getComputedStyle(b).display!=='grid')continue;
-    const aw=as.getBoundingClientRect().width;s.classList.add('anim');as.style.width=aw+'px';
+    const aw=as.getBoundingClientRect().width/zf();s.classList.add('anim');as.style.width=aw+'px';
     last=b.animate([{gridTemplateColumns:'minmax(0px, 1fr) '+aw+'px',columnGap:getComputedStyle(b).columnGap},{gridTemplateColumns:'minmax(0px, 1fr) 0px',columnGap:'0px'}],{duration:DUR*.9,easing:EZ,fill:'forwards'});
     as.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX(40px)'}],{duration:DUR*.7,easing:EZI,fill:'forwards'})}
   const done=()=>{showSc=false;render();document.querySelectorAll('.wrap').forEach(w=>w.getAnimations().forEach(a=>a.cancel()))};
@@ -1534,12 +1535,12 @@ document.addEventListener('click',e=>{if(e.target.closest('.rz'))e.stopPropagati
 // --- changement de vue (glissement)
 function goView(v){if(v===view)return;if(v!=='dec'&&noSeqs()){setEtat('Crée d’abord une séquence dans le Découpage');return}const dir=VIEWS.indexOf(v)>VIEWS.indexOf(view)?1:-1,app=$('app');
   if(calm()){view=v;render();return}
-  app.getAnimations().forEach(a=>a.cancel());const W=()=>[...wraps()].map(w=>w.getBoundingClientRect().width),w0=W();
+  app.getAnimations().forEach(a=>a.cancel());const W=()=>[...wraps()].map(w=>w.getBoundingClientRect().width/zf()),w0=W();
   const out=app.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX('+(-32*dir)+'px)'}],{duration:150,easing:EZI,fill:'forwards'});
   once(out,()=>{view=v;render();out.cancel();const w1=W();wraps().forEach((w,i)=>{if(Math.abs(w0[i]-w1[i])>1)w.animate([{maxWidth:w0[i]+'px'},{maxWidth:w1[i]+'px'}],{duration:DUR+60,easing:EZ})});app.animate([{opacity:0,transform:'translateX('+(40*dir)+'px)'},{opacity:1,transform:'none'}],{duration:320,easing:EZ})},150)}
 // --- plan de travail : les lignes glissent vers leur nouvelle place (FLIP)
-function flipRender(){if(calm()){render();return}const pos=new Map();document.querySelectorAll('#app .tr,#app .dayh').forEach(el=>{const k=el.dataset.q?'q'+el.dataset.q:'d'+el.dataset.d;pos.set(k,el.getBoundingClientRect().top)});
-  render();document.querySelectorAll('#app .tr,#app .dayh').forEach(el=>{const k=el.dataset.q?'q'+el.dataset.q:'d'+el.dataset.d,top=el.getBoundingClientRect().top;
+function flipRender(){if(calm()){render();return}const pos=new Map();document.querySelectorAll('#app .tr,#app .dayh').forEach(el=>{const k=el.dataset.q?'q'+el.dataset.q:'d'+el.dataset.d;pos.set(k,el.getBoundingClientRect().top/zf())});
+  render();document.querySelectorAll('#app .tr,#app .dayh').forEach(el=>{const k=el.dataset.q?'q'+el.dataset.q:'d'+el.dataset.d,top=el.getBoundingClientRect().top/zf();
     if(!pos.has(k)){el.animate([{opacity:0},{opacity:1}],{duration:DUR,easing:EZ});return}const dy=pos.get(k)-top;if(Math.abs(dy)<1)return;
     el.animate([{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:DUR+80,easing:EZ})})}
 document.addEventListener('keydown',e=>{const n=['Numpad1','Numpad2','Numpad3','Numpad4','Numpad5','Numpad6'].indexOf(e.code),d=['Digit1','Digit2','Digit3','Digit4','Digit5','Digit6'].indexOf(e.code);let v=-1;
