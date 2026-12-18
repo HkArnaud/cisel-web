@@ -343,7 +343,7 @@ fieldset.wide{grid-column:1/-1}
 .boxb .sp1{flex:1}
 .allck{display:flex;gap:6px;justify-content:flex-end;margin:-6px 0 -6px}.exph{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.exph h2{margin:0}.exph .allck{margin:0}.allck button{font-size:13px;padding:3px 10px;min-height:28px}
 .opts label{margin:0 -8px;padding:0 8px;border-radius:8px;transition:background-color .15s ease}.box .opts label.osub{padding-left:32px}.opts label:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}.opts label input{transition:transform .15s ease}.opts label:hover input{transform:scale(1.08)}
-.box .boxb button,.box .allck button,#askTab button{transition:background-color .15s ease,border-color .15s ease,transform .15s ease,box-shadow .15s ease,filter .15s ease}.box .boxb button:not(.pri):not(:disabled):hover,.box .allck button:hover{background:color-mix(in srgb,var(--ink) 6%,var(--bg))}.box .boxb button.pri:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 6px 14px -8px color-mix(in srgb,var(--acc) 70%,transparent)}.box .boxb button:not(:disabled):active,#askTab button:active{transform:translateY(0) scale(.98)}#askTab .tch button:hover{background:color-mix(in srgb,var(--ink) 4%,var(--bg));transform:translateY(-1px)}
+.box button,#askTab button{transition:background-color .15s ease,border-color .15s ease,transform .15s ease,box-shadow .15s ease,filter .15s ease}.box button:not(.pri):not(:disabled):hover{background:color-mix(in srgb,var(--ink) 6%,var(--bg))}.box button.pri:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.12);box-shadow:0 7px 16px -8px color-mix(in srgb,var(--acc) 85%,transparent)}[role=dialog] .bt button{transition:background-color .15s ease,border-color .15s ease,transform .15s ease,box-shadow .15s ease,filter .15s ease}[role=dialog] .bt button:not(.pri):not(:disabled):hover{background:color-mix(in srgb,var(--ink) 6%,var(--bg))}[role=dialog] .bt button.pri:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.12);box-shadow:0 7px 16px -8px color-mix(in srgb,var(--acc) 85%,transparent)}[role=dialog] .bt button:not(:disabled):active{transform:translateY(0) scale(.98)}#impList label{transition:background-color .15s ease}#impList label:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}.box button:not(:disabled):active,#askTab button:active{transform:translateY(0) scale(.98)}#askTab .tch button:hover{background:color-mix(in srgb,var(--ink) 4%,var(--bg));transform:translateY(-1px)}
 #expMsg{margin:0;min-height:1.2em}
 @media(max-width:820px){
 .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr)}
@@ -1077,7 +1077,7 @@ html.atelier .tps .tl{background:linear-gradient(135deg,var(--pc),color-mix(in s
 <div id="imp" class="ovl" hidden data-own><div class="box" role="dialog" aria-modal="true" aria-labelledby="impT">
   <h2 id="impT">Importer un scénario</h2>
   <div class="impsrc" id="impDrop">
-    <button id="impFileBtn" class="pri">Choisir un fichier…</button>
+    <button id="impFileBtn" class="pri">Choisir un fichier</button>
     <span class="note">PDF, Word (.docx), Final Draft (.fdx) ou texte. Tu peux aussi glisser le fichier ici, ou coller le texte dessous.</span>
     <input type="file" id="impFile" accept=".pdf,.docx,.fdx,.txt,.fountain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
   </div>
@@ -1174,12 +1174,24 @@ const lowIE=l=>/^\s*(?:\d+[A-Z]?[.)]?\s+)?(?:intérieur|extérieur|interieur|ext
 const isHead=l=>{if(!l||l.length>160)return false;if(headCore(l))return true;const c=hClean(l);if(c!==l&&headCore(c)||placeFirst(c)||lowIE(c))return true;const m=l.match(SEQK);if(!m)return false;const r=l.slice(m[0].length);return !r.trim()||!!m[1]||headCore(r)};
 const headStrip=l=>{const m=l.match(SEQK);if(!m)return l;return l.slice(m[0].length).trim()};
 const foldA=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'');
-function findNames(lines){const sp=new Map(),cue=new Map(),add=(m,n)=>{n=n.trim();if(n.length>1)m.set(n,(m.get(n)||0)+1)};
+// personnages : forme canonique d'un nom (sans article, civilité écrite en entier) ; null pour ce qui n'est pas quelqu'un à l'image
+// (dates, cartons « TROIS ANS PLUS TARD », TV, RER, voix, « autre professeur »…)
+const NOHUM=new RegExp('(?:^|[\\s\'’-])(?:JANVIER|FÉVRIER|FEVRIER|MARS|AVRIL|MAI|JUIN|JUILLET|AOÛT|AOUT|SEPTEMBRE|OCTOBRE|NOVEMBRE|DÉCEMBRE|DECEMBRE|LUNDI|MARDI|MERCREDI|JEUDI|VENDREDI|SAMEDI|DIMANCHE|PLUS TARD|PLUS TÔT|LENDEMAIN|VEILLE|ANS|MOIS|SEMAINES?|ANNÉES?|ANNEES?|HEURES?|MINUTES?|SECONDES?|AUJOURD|HIER|DEMAIN|MAINTENANT|ÉTÉ|HIVER|PRINTEMPS|AUTOMNE|TV|TÉLÉ|TELE|TÉLÉVISION|TELEVISION|RADIO|TÉLÉPHONE|TELEPHONE|SMARTPHONE|PORTABLE|HAUT-PARLEURS?|RÉPONDEUR|REPONDEUR|MESSAGERIE|INTERPHONE|ANNONCES?|ORDINATEUR|ÉCRAN|ECRAN|MESSAGES?|NOTIFICATIONS?|SMS|TEXTOS?|MAIL|VIDÉO|VIDEO|ENREGISTREMENT|PODCAST|RER|MÉTRO|METRO|BUS|TRAIN|TGV|GPS|ALARME|SONNERIE|CHANSON|AFFICHE|PANNEAU|PANCARTE|ÉCRITEAU|ECRITEAU|SOUS-TITRES?|INTERTITRE|CARTON)(?![\\p{L}])','u');
+const nKey=n=>{let s=String(n).toUpperCase().replace(/\([^)]*\)/g,' ').replace(/[.,:;!?]+$/,'').replace(/\s+/g,' ').trim().replace(/\s*\b(V\.?O|O\.?S|OFF|HC|CONT'?D|SUITE)\.?$/,'').trim();
+  if(!s||/\d/.test(s)||/^VOIX(?![\p{L}])/u.test(s)||NOHUM.test(s))return null;
+  s=s.replace(/^(?:(?:UNE?|LES?|LA|DES|DU)\s+|L['’]\s*)/,'');if(/^AUTRES?(?![\p{L}])/u.test(s))return null;
+  s=s.replace(/^MME\.?\s+/,'MADAME ').replace(/^MLLE\.?\s+/,'MADEMOISELLE ').replace(/^(?:M\.|MR\.?)\s*/,'MONSIEUR ').replace(/^DR\.?\s+/,'DOCTEUR ');
+  return s.length>1?s:null};
+function findNames(lines){const sp=new Map(),cue=new Map(),add=(m,n)=>{n=nKey(n);if(n)m.set(n,(m.get(n)||0)+1)};
   const intro=new RegExp('(?<![\\p{L}])(['+UP+"]['"+UP+"'’\\- ]{0,30}["+UP+'])\\s*\\(','gu'),word=new RegExp('(?<![\\p{L}])['+UP+']{3,}(?![\\p{L}])','gu');
+  // présentation « SYLVIE, médecin de 40 ans » : prénom en capitales suivi d'une virgule
+  const introV=new RegExp('(?<![\\p{L}])(['+UP+"]['"+UP+"'’\\-]{2,}(?: ["+UP+"]['"+UP+"'’\\-]+)?),\\s",'gu');
   for(const l of lines){if(isSpk(l)){add(sp,l.trim().match(SPK)[1].replace(/\s*\b(V\.?O|O\.?S|OFF|HC|CONT'?D|SUITE)\.?$/,''));continue}if(isHead(l))continue;
     for(const m of l.matchAll(intro))if(!STOP.has(m[1].trim()))add(sp,m[1]);
-    for(const m of l.matchAll(word))if(!STOP.has(m[0]))add(cue,m[0])}
-  for(const [n,k] of cue)if(k>=2)add(sp,n);
+    for(const m of l.matchAll(introV))if(!STOP.has(m[1].trim()))add(sp,m[1]);
+    for(const m of l.matchAll(word))if(!STOP.has(m[0])&&m[0].length>=4)add(cue,m[0])}
+  const multi=[...sp.keys()].filter(n=>n.includes(' ')).map(n=>n.split(' '));
+  for(const [n,k] of cue)if(k>=2&&!multi.some(w=>w.includes(n)))add(sp,n);
   const by=new Map();for(const n of sp.keys()){const f=foldA(n).toUpperCase(),o=by.get(f);if(!o||(/[^\x00-\x7F]/.test(n)&&!/[^\x00-\x7F]/.test(o)))by.set(f,n)}
   return new Set(by.values())}
 const isCut=l=>/^\s*(CUT|FONDU|NOIR|FIN)\b/i.test(l);
@@ -1205,8 +1217,9 @@ let CHM={k:null};
 const chnBtn=s=>'<button class="ic" data-act="chn" data-s="'+esc(s||'')+'" aria-pressed="'+showChn+'" aria-label="Personnages en couleur dans le scénario" data-tip="'+(showChn?'Ne plus colorer les personnages':'Colorer les personnages comme sur le plan au sol')+'">'+IC.chn+'</button>';
 function chmReady(){const k=S.seqs.map(q=>(q.sc||'').length+':'+(q.cast||[]).join('|')).join(',');if(CHM.k===k)return CHM;
   const names=allNames(),ord=solOrd(names),col=new Map(),L=[];for(const n of ord){col.set(foldA(n).toUpperCase(),SOLC[ord.indexOf(n)%SOLC.length]);L.push(n)}
-  L.sort((a,b)=>b.length-a.length);CHM={k,col,re:L.length?new RegExp('(?<![\\p{L}\\p{N}])(?:'+L.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{N}])','giu'):null};return CHM}
-function chMark(t){if(!showChn)return esc(t);const M=chmReady();if(!M.re)return esc(t);let o='',i=0;for(const m of t.matchAll(M.re)){const c=M.col.get(foldA(m[0]).toUpperCase());if(!c)continue;o+=esc(t.slice(i,m.index))+'<span class="chn" style="--cc:'+c+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}return o+esc(t.slice(i))}
+  const gen=new Set([...genNames(names,S.seqs.map(q=>q.sc||'').join('\n'))].map(n=>foldA(n).toUpperCase()));
+  L.sort((a,b)=>b.length-a.length);CHM={k,col,gen,re:L.length?new RegExp('(?<![\\p{L}\\p{N}])(?:'+L.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{N}])','giu'):null};return CHM}
+function chMark(t){if(!showChn)return esc(t);const M=chmReady();if(!M.re)return esc(t);let o='',i=0;for(const m of t.matchAll(M.re)){const K=foldA(m[0]).toUpperCase(),c=M.col.get(K);if(!c||M.gen.has(K)&&m[0]!==m[0].toUpperCase())continue;o+=esc(t.slice(i,m.index))+'<span class="chn" style="--cc:'+c+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}return o+esc(t.slice(i))}
 function scHtml(q){const r=hl&&hl.s===q.id?q.rows.find(x=>x.id===hl.r):null,nd=r?need(r):'',ls=r?dls(r):[],N=showMiss?q.rows.map(need):null,L=N?q.rows.map(dls):null;
   return scLines(q).map(({c,t})=>{if(c==='gap')return '<div class="gap"></div>';
     const n=norm(t),hit=c!=='sh'&&c!=='sp'&&(hitR(n,nd,ls)||(c==='dl'&&n.length>=8&&ls.some(l=>l.length>=4&&n.includes(l)))),miss=N&&c==='dl'&&!N.some((x,i)=>hitR(n,x,L[i]))&&!cov(n,L);
@@ -2005,9 +2018,27 @@ function parseScript(txt){const bl=[];let cur=null;
   for(const l of txt.replace(/\r\n?/g,'\n').split('\n')){if(isHead(l)){cur={h:headNorm(l),L:[l.trim()]};bl.push(cur)}else if(cur)cur.L.push(l.replace(/\s+$/,''))}
   bl.forEach(b=>b.sc=b.L.join('\n').replace(/\n{3,}/g,'\n\n').trim());
   if(!bl.length&&txt.trim())bl.push({h:'',all:1,sc:txt.replace(/\r\n?/g,'\n').replace(/\n{3,}/g,'\n\n').trim()});
-  const names=findNames(bl.flatMap(b=>b.sc.split('\n')));
-  bl.forEach(b=>{const U=foldA(b.sc).toUpperCase(),w=new Set(U.split(/[^\p{L}'’-]+/u)),f=[];for(const n0 of names){const n=foldA(n0).toUpperCase();if(n.split(' ').every(x=>w.has(x))){const i=U.search(new RegExp('(?<![\\p{L}])'+n.replace(/[^\p{L}' ’-]/gu,'')+'(?![\\p{L}])','u'));f.push([i<0?1e9:i,cap(n0)])}}
-    b.cast=f.sort((x,y)=>x[0]-y[0]).map(x=>x[1])});return bl}
+  const names=findNames(bl.flatMap(b=>b.sc.split('\n'))),gen=genNames(names,bl.map(b=>b.sc).join('\n'));
+  bl.forEach(b=>{b.cast=seqCast(b.sc,names,gen)});return bl}
+// rôle sans nom : tous ses mots s'écrivent aussi en minuscules dans le texte, jamais avec une majuscule en milieu de phrase
+const NTIT=new Set(['madame','monsieur','mademoiselle','docteur','maitre','jeune','vieux','vieille','petit','petite','grand','grande']);
+const nWords=n=>foldA(n).toLowerCase().split(/[\s'’-]+/).filter(w=>w.length>1&&!NTIT.has(w));
+function genNames(names,txt){const low=new Set(),mid=new Set(),g=new Set();
+  for(const m of txt.matchAll(/(?<![\p{L}])\p{Ll}[\p{L}'’-]*/gu))low.add(foldA(m[0]));
+  for(const m of txt.matchAll(/[\p{Ll},;] (\p{Lu}\p{Ll}[\p{L}'’-]*)/gu))mid.add(foldA(m[1]).toLowerCase());
+  for(const n of names){const ws=nWords(n);if(!ws.length||ws.every(w=>low.has(w)&&!mid.has(w)))g.add(n)}return g}
+// personnages d'une séquence, dans l'ordre d'apparition ; les lignes « VOIX … » ne comptent pas (hors champ)
+function capPos(T,n){let r=1e9;for(const w of nWords(n)){let k=-1;for(const m of T.matchAll(new RegExp('(?<![\\p{L}\'’])'+w.replace(/[^\p{L}'’-]/gu,'')+'(?![\\p{L}])','giu')))if(m[0][0]!==m[0][0].toLowerCase()){k=m.index;break}if(k<0)return -1;r=Math.min(r,k)}return r<1e9?r:-1}
+function seqCast(sc,names,gen){const T=foldA(sc.split('\n').map(l=>l.replace(/^\s*VOIX(?![\p{L}])[^\p{Ll}]*/u,'')).join('\n')),U=T.toUpperCase(),w=new Set(U.split(/[^\p{L}'’-]+/u)),f=[];
+  const pos=(s,n)=>s.search(new RegExp('(?<![\\p{L}])'+n.replace(/[^\p{L}' ’-]/gu,'')+'(?![\\p{L}])','u'));
+  const alone=n=>{const re=new RegExp('(?<![\\p{L}])'+n.replace(/[^\p{L}' ’-]/gu,'')+'(?![\\p{L}])','gu');for(const m of T.matchAll(re)){const a=T.slice(0,m.index).replace(/(?<![\p{L}])(?:LE|LA|LES|UNE?|DES|DU) $|L['’] ?$/u,''),z=T.slice(m.index+m[0].length);if(/\p{Lu}['’ -]*$/u.test(a.replace(/[ \t]+$/,' '))&&/[\p{Lu}] ?$/u.test(a))continue;if(/^ ?(?:\d|[\p{Lu}]{2})/u.test(z))continue;return m.index}return -1};
+  for(const n0 of names){const n=foldA(n0).toUpperCase();if(gen.has(n0)){const i=alone(n);if(i>=0)f.push([i,n0,1])}else{const i=capPos(T,n0);if(i>=0)f.push([i,n0,0])}}
+  // « un jeune homme, élégant, LOUIS », « Sylvie, médecin de 40 ans » : le rôle écrit en minuscules à 4 mots d'un prénom, c'est ce personnage
+  const act=sc.split(/\n\s*\n/).filter(p=>!isSpk(p.split('\n')[0]||'')).join(' '),tk=[...act.matchAll(/[\p{L}'’-]+/gu)],tl=tk.map(x=>foldA(x[0]).toLowerCase()),props=f.filter(x=>!x[2]).map(x=>nWords(x[1]));
+  const near=n=>{const ws=nWords(n),h=ws[ws.length-1];if(!h)return false;const st=h.length>5?h.slice(0,-2):h;
+    for(let i=0;i<tk.length;i++){if(!tl[i].startsWith(st)||tk[i][0]===tk[i][0].toUpperCase())continue;
+      for(let j=Math.max(0,i-4);j<=Math.min(tk.length-1,i+4);j++){if(!props.some(p=>p.includes(tl[j])))continue;const a=Math.min(i,j),b=Math.max(i,j),mid=act.slice(tk[a].index+tk[a][0].length,tk[b].index);if(mid.includes(',')&&!/[.!?;:«»]/.test(mid))return true}}return false};
+  return f.filter(x=>!x[2]||!near(x[1])).sort((x,y)=>x[0]-y[0]).map(x=>cap(x[1]))}
 function impShow(){const n=impBl.length;$('impSel').hidden=!n;$('impOk').disabled=!n;if(!n)return;
   $('impCount').textContent=n+' séquence'+(n>1?'s':'')+' trouvée'+(n>1?'s':'');$('impA').max=$('impB').max=n;
   $('impList').innerHTML=impBl.map((b,i)=>'<label><input type="checkbox" data-i="'+i+'"'+(b.on!==false?' checked':'')+'><b>'+(i+1)+'.</b><span class="h">'+esc(b.h||'Tout le texte (sans en-tête)')+'</span><span class="c">'+esc(b.cast.join(', '))+'</span></label>').join('');impCnt()}
@@ -2094,9 +2125,11 @@ function undo(){if(!hist.length){setEtat('Rien à annuler.');return}fut.push(JSO
 function redo(){if(!fut.length){setEtat('Rien à rétablir.');return}hist.push(JSON.stringify(S));S=JSON.parse(fut.pop());lastSnap=0;touched(true);render();setEtat('Rétabli.')}
 $('undo').onclick=undo;$('redo').onclick=redo;
 // avant Nouveau, Ouvrir ou un projet récent : le projet en cours est enregistré (0 = enregistrement annulé)
-const keepCur=async()=>{if(!dirty||blank())return 1;if(await save()==='cancel')return 0;return 2};
+const keepCur=async()=>{if(!dirty||blank())return 1;const k=await lkAsk('Enregistrer « '+(S.titre||'Sans titre')+' » ?','Ce projet a des modifications qui ne sont pas encore enregistrées.',[['x','Annuler'],['no','Ne pas enregistrer'],['save','Enregistrer',1]]);if(k==='x')return 0;if(k==='no')return 1;if(await save()==='cancel')return 0;return 2};
+// nouveau projet ou projet ouvert : la fenêtre d’import repart à vide
+function impReset(){impBl=[];impName='';$('impTx').value='';$('impMsg').textContent='';$('impFile').value='';impShow()}
 async function newProj(){const k=await keepCur();if(!k)return;const ok=k===2&&!dirty,was=S.titre||'Sans titre';
-  bkPush('Avant un nouveau découpage',S);snap(true);welSkip=false;S={titre:'Sans titre',exemple:false,savedAt:S.savedAt,seqs:[{id:uid(),h:'',plans:[],rows:[]}]};editSc=null;hl=null;touched();render();setEtat('Nouveau projet.'+(ok?' « '+was+' » a été enregistré.':''));$('titre').select()}
+  bkPush('Avant un nouveau découpage',S);snap(true);welSkip=false;S={titre:'Sans titre',exemple:false,savedAt:S.savedAt,seqs:[{id:uid(),h:'',plans:[],rows:[]}]};editSc=null;hl=null;impReset();touched();render();setEtat('Nouveau projet.'+(ok?' « '+was+' » a été enregistré.':''));$('titre').select()}
 $('reset').onclick=()=>newProj();
 document.addEventListener('keydown',e=>{const m=e.ctrlKey||e.metaKey,k=e.key.toLowerCase(),inField=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);const dlg=[...document.querySelectorAll('.ov,dialog,[role=dialog]')].some(d=>!d.hidden&&d.offsetParent!==null);
   if(m&&e.shiftKey&&k==='s'){e.preventDefault();$('fileBtn').click()}else if(m&&k==='s'){e.preventDefault();save()}else if(m&&k==='o'){e.preventDefault();$('openBtn').click()}
@@ -2274,7 +2307,7 @@ $('openFile').onchange=async()=>{const f=$('openFile').files[0];if(!f)return;let
     return{...rest,id:fresh(q.id),...(Number.isInteger(q.j)&&q.j>0?{j:q.j}:{}),h:typeof q.h==='string'?q.h:'',sc:typeof q.sc==='string'?q.sc:'',...(Array.isArray(q.cast)?{cast:q.cast.filter(x=>typeof x==='string')}:{}),plans,rows:rows.filter(r=>r.p)}});
   if(!D.seqs.length)D.seqs=[{id:uid(),h:'',plans:[],rows:[]}];
   bkPush('Avant l’ouverture de « '+f.name+' »',S);snap(true);const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:undefined;
-  const{format:_f,version:_v,savedAt:_s,exemple:_e,...extra}=D;S={...extra,titre:typeof D.titre==='string'?D.titre:'Sans titre',exemple:false,savedAt:S.savedAt,imgs:!!D.imgs,seqs:D.seqs};for(const k of ['days','lieux','actors','ui'])if(!obj(D[k]))delete S[k];S.src={f:f.name,at:Date.now()};delete S.exp;S.path=OPATH||undefined;OPATH=null;if(S.path)rcAdd(S.path,S.titre);uiApply(true);editSc=null;hl=null;touched();render();
+  const{format:_f,version:_v,savedAt:_s,exemple:_e,...extra}=D;S={...extra,titre:typeof D.titre==='string'?D.titre:'Sans titre',exemple:false,savedAt:S.savedAt,imgs:!!D.imgs,seqs:D.seqs};for(const k of ['days','lieux','actors','ui'])if(!obj(D[k]))delete S[k];S.src={f:f.name,at:Date.now()};delete S.exp;S.path=OPATH||undefined;OPATH=null;if(S.path)rcAdd(S.path,S.titre);uiApply(true);editSc=null;hl=null;impReset();touched();render();
   const loc=S.seqs.flatMap(q=>q.plans.filter(p=>p.img&&p.img.src));const a=loc.length&&await use('assets');
   if(a){let n=0,ko=0;for(const p of loc){setEtat(`Import des images… ${++n}/${loc.length}`);try{const r=await a.upload(b64Blob(p.img.src),{type:'image/jpeg'});p.img={id:r.id}}catch(e){ko++}}
     touched();render();if(ko){setEtat(`« ${S.titre} » ouvert. ${ko} image${ko>1?'s':''} gardée${ko>1?'s':''} dans le projet sans stockage. Clique Enregistrer pour le garder dans l’outil.`);return}}
