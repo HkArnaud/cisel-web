@@ -728,7 +728,7 @@ html.dark .ovl,html.dark #prm,html.dark #qDlg,html.dark #dkDlg,html.dark .srch{b
 .dbc small{font-size:13px;color:var(--mut)}
 .dbc .dbm{font-size:13px;color:var(--mut)}
 .dbc .dbs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.dbc .dbs i{font:600 12px/1 "Source Sans 3",sans-serif;font-style:normal;padding:4px 7px;border-radius:6px;background:var(--sb,var(--soft));color:var(--sc,var(--ink))}
+.dbc .dbs i{font:600 12px/1 "Source Sans 3",sans-serif;font-style:normal;padding:4px 7px;border-radius:6px;background:var(--sb,var(--soft));color:color-mix(in oklab,var(--sc,var(--ink)) 55%,#151515)}
 .dbc.un{border-style:dashed;background:transparent}
 .tdt .day{border-radius:10px;overflow:hidden}
 
@@ -1921,7 +1921,8 @@ function openFds(d){fdsDay=d;
   $('fdsDlg')._sync();$('fdsDlg').hidden=false;$('fdsOk').focus()}
 const h2r=c=>{const m=/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(c||'');return m?[1,2,3].map(i=>parseInt(m[i],16)):[236,235,229]};
 function strip(q){const{ie,mom}=deco(q);if(!ie&&!mom)return null;const e=ie==='EXT',n=/NUIT|NIGHT/.test(mom),s=/SOIR|AUBE|AURORE|CR[ÉE]PUSCULE|FIN DE JOURN|EVENING/.test(mom);
-  const P=s?['#e07a2e','#fdeadb','#f8c49a']:n?['#2f4fa8','#e3e9f9','#b3c4ee']:['#d9a900','#fff8d9','#ffe586'];return[P[0],e?P[2]:P[1]]}
+  // INT : teinte profonde ; EXT : même famille, plus claire et lumineuse
+  const P=s?['#c95f1c','#f59a4e','#fdeadb','#f8c49a']:n?['#253f8f','#5f86de','#e3e9f9','#b3c4ee']:['#b98a00','#f0c419','#fff8d9','#ffe586'];return e?[P[1],P[3]]:[P[0],P[2]]}
 function dayAl(d,list){if(!list.length)return'';const names=allNames(),R=((S.days||{})[d]||{}).roles||{},A=[];
   const nd=list.filter(z=>!z.q.deb).map(z=>z.sn);if(nd.length)A.push(nd.length===list.length?'Aucune heure de début de séquence':'Sans heure de début : séq. '+nd.join(', '));
   const na=dayInfo(list,names).who.filter(n=>!R[n]?.arr);if(na.length)A.push('Arrivée manquante : '+na.join(', '));
