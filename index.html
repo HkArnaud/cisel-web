@@ -136,7 +136,7 @@ main{padding-bottom:80px}
 .seqn{font:700 22px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
 .seqh>input{flex:1 1 260px;font:600 20px "Barlow Condensed",sans-serif;letter-spacing:.02em;text-transform:uppercase;background:transparent;color:inherit;border:0;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent);padding:4px 2px}
 .seqh .cnt{font-size:14px;white-space:nowrap;opacity:.85}
-.clg{margin:18px 0 -6px}.clg.off .slg span{opacity:.45}
+.clg{margin:18px 0 -6px;position:relative;z-index:6}.clg.off .slg span{opacity:.45}
 .csw{margin-right:6px;display:inline-flex;align-items:center;gap:8px;background:transparent;border:0;padding:4px 2px;min-height:30px;font:600 13px "Source Sans 3",sans-serif;color:var(--ink);cursor:pointer}
 .csw .knob{position:relative;width:34px;height:20px;border-radius:10px;background:var(--line);transition:background .15s}.csw .knob::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
 .csw[aria-checked=true] .knob{background:var(--ink)}.csw[aria-checked=true] .knob::after{transform:translateX(14px)}
@@ -428,6 +428,11 @@ fieldset.wide{grid-column:1/-1}
 .dl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .dch{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;padding:1px 2px 1px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
 .dch.dro{padding-right:10px}
+.lauto{font:inherit;font-size:10px;font-style:normal;letter-spacing:.04em;text-transform:uppercase;margin-left:4px;padding:1px 6px;border-radius:99px;border:1px solid var(--line);color:var(--mut);background:none;min-height:0;line-height:1.5}.lauto.on{border-color:transparent;background:var(--soft)}button.lauto{cursor:pointer;border-style:dashed;transition:background-color .15s,color .15s}button.lauto:hover{background:var(--soft);color:var(--ink);border-style:solid}
+.lh4{display:flex;align-items:center;gap:6px}.lh4 .lnum{flex:1}.lh4 .loffb{min-height:0;width:30px;height:30px;padding:0;display:grid;place-items:center}.lh4 .loffb svg{width:18px;height:18px;margin:0}
+.sfld.sacc>span{font-size:11px}.sfld.sacc input{font-size:13px;padding-top:5px;padding-bottom:5px;min-height:0}
+.svww{position:relative;display:inline-flex}.svwm{position:absolute;top:calc(100% + 6px);right:0;z-index:40;display:flex;flex-direction:column;min-width:180px;padding:4px;background:var(--paper,var(--bg));border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 30px -14px rgba(0,0,0,.35)}.svwm[hidden]{display:none}.svwm button{display:flex;align-items:center;gap:9px;min-height:0;padding:7px 10px;border:0;border-radius:7px;background:none;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer;transition:background-color .15s}.svwm button:hover{background:var(--soft)}.svwm button[aria-checked=true]{font-weight:600}.svwm button[aria-checked=true]::after{content:'';margin-left:auto;width:6px;height:6px;border-radius:50%;background:currentColor}.svwm svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.solcv.vw-lum g[data-t=cam],.solcv.vw-cam g[data-t=lum],.solcv.vw-cam .clit0,.solcv.vw-cam .clit1{display:none}
 .dch button{min-height:24px;min-width:24px;padding:0;border:0;background:none;font-size:16px;line-height:1;opacity:.6}
 .dch button:hover{opacity:1}
 .dch input.dk{width:48px;min-height:24px;padding:0 4px;font:600 13px "Source Sans 3",sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
@@ -830,7 +835,7 @@ html.ro .dpx{display:none}
 .dvw button{width:32px;height:26px;min-height:0;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:none;color:var(--mut);cursor:pointer}
 .dvw button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .dvw button:hover{color:var(--ink)}
-.dvw button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.dvw button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}.dvw button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}html.nuit .dvw button[aria-pressed=true]{background:#45463E;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.5)}
 .clg .slg{flex-wrap:wrap}
 .clg.off .slg>span.dvw{display:inline-flex;opacity:1}.clg .slg .dvw *{opacity:1}.slg>span.dvw{padding:3px;gap:2px;border-radius:9px}.slg>span.seg{padding:2px;gap:0;border-radius:99px}
 </style>
@@ -1268,7 +1273,7 @@ const scKey=()=>KK(view==='sol'?'sol':'dec','sc');
 function cnt(q){const n=info(q).order.length,t=q.rows.reduce((a,r)=>a+(+r.t||0),0);return `${n} plan${n>1?'s':''} · ${q.rows.length} coupe${q.rows.length>1?'s':''} · ${fmt(t)}`}
 const col=(q,pid)=>'rgb('+pTint(pIdx(q,pid)).join(' ')+')';
 function rowNotes(){if(S.rn)return;for(const q of S.seqs||[]){const seen=new Set();for(const r of q.rows||[]){if(seen.has(r.p))continue;seen.add(r.p);const p=plan(q,r.p);if(p&&p.n&&!r.n)r.n=p.n}}S.rn=1}
-function render(){if(view!=='dec'&&noSeqs())view='dec';rowNotes();
+function render(){if(view!=='dec'&&noSeqs())view='dec';rowNotes();lumMig();
   const a=document.activeElement,k=a?.dataset?.k,ss=a?.selectionStart;
   $('titre').value=S.titre||'';
   document.body.classList.toggle('vsol',view==='sol');
@@ -1315,7 +1320,7 @@ ${S.notes?`<div class="c nt" data-l="Notes"><textarea rows="1" class="nt" data-k
 document.addEventListener('keydown',e=>{if(e.key!=='Tab'||e.shiftKey||e.ctrlKey||e.altKey||e.metaKey)return;const t=e.target;if(!t.matches||!t.matches('.c.t input'))return;const n=t.closest('.row')?.nextElementSibling,a=n&&n.classList.contains('row')&&n.querySelector('.c.a textarea');if(a){e.preventDefault();a.focus()}});
 function grow(el){for(const t of el?[el]:document.querySelectorAll('.c textarea')){if(CSS.supports('field-sizing','content'))return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}}
 const seq=id=>S.seqs.find(q=>q.id===id);
-function focusNew(rid){render();const el=document.querySelector(`[data-k="${rid}:a"]`);if(el){el.focus();el.closest('.row')?.querySelectorAll('.c').forEach(c=>c.classList.add('flash'));el.scrollIntoView({block:'center',behavior:'smooth'})}}
+function focusNew(rid){render();const el=document.querySelector(`[data-k="${rid}:a"]`);if(el){el.focus();{const w=el.closest('.row');if(!w);else if(showTab)w.querySelectorAll('.c').forEach(c=>c.classList.add('flash'));else w.classList.add('flash')};el.scrollIntoView({block:'center',behavior:'smooth'})}}
 // --- suggestions Valeur / Mouvement (textarea qui passe à la ligne)
 let sugEl=null,sugT=null,sugI=-1;
 function sugClose(){sugEl?.remove();sugEl=null;sugT=null;sugI=-1}
@@ -1400,6 +1405,12 @@ $('app').addEventListener('change',e=>{const t=e.target,f=t.dataset.f;
   if(f==='cast'){const v=t.value.trim();if(!v)return;snap(true);const cl=cast(q),n=v===v.toUpperCase()?cap(v):v;q.cast=cl.includes(n)?cl:[...cl,n];touched();render();return}
   if(f==='p'){snap(true);const r=q.rows.find(x=>x.id===t.dataset.r);if(t.value==='__new'){const p={id:uid(),v:'',m:'Fixe',n:''};q.plans.push(p);r.p=p.id}else r.p=t.value;gc(q);touched();render()}
   else if(f==='v'||f==='m'||f==='n'){render()}});
+// un champ qui perd le focus redessine la page : si le bouton appuyé a été remplacé entre l’appui et le relâchement, le clic va au nouveau bouton identique
+{let pd=null;const K=b=>['act','s','p','r','d'].map(x=>b.dataset[x]||'').join('|');
+  document.addEventListener('pointerdown',e=>{const b=e.button===0&&e.target.closest?.('[data-act]');pd=b?{b,k:K(b)}:null},true);
+  // la case en cours de saisie garde le focus jusqu’au clic : la fiche ne se replie pas et le bouton ne bouge pas sous la souris
+  document.addEventListener('mousedown',e=>{const b=e.button===0&&e.target.closest?.('button[data-act]'),f=document.activeElement;if(b&&f&&f!==b&&f.matches?.('#app input,#app textarea'))e.preventDefault()},true);
+  document.addEventListener('pointerup',e=>{const a=pd;pd=null;if(!a||a.b.isConnected)return;const b=e.target.closest?.('[data-act]');if(b&&K(b)===a.k)setTimeout(()=>b.isConnected&&b.click())},true)}
 $('app').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act,q=seq(b.dataset.s);
   if(act==='fold'&&q){if(e.shiftKey||e.altKey){const any=S.seqs.some(x=>!folded.has(x.id));secs().forEach(s=>foldSec(s,any))}else{const s=b.closest('.seq');foldSec(s,!folded.has(q.id))}saveFold();return}
   if(act==='fds'){openFds(+b.dataset.d);return}
@@ -1696,7 +1707,7 @@ function dayForm(d,list,names){const DY=(S.days||{})[d]||{},R=DY.roles||{},x=day
   return o+'<p class="note" style="margin:0">Les adresses des décors, les noms des comédiens et l’équipe servent pour tous les jours ; seule la convocation change d’un jour à l’autre (vide = heure du rendez-vous). Tout est repris dans la feuille de service PDF.</p></div>'}
 function dayKit(list){const L=new Map(),acc=new Set(),F=new Set();let none=0;
   for(const{q}of list){if(!solHas(q)){none++;continue}const c=new Map();
-    for(const o of q.sol.it){if(o.t==='lum'){const k=[o.k||'Lumière',o.pw].filter(Boolean).join(' · '),e=c.get(k)||{n:0,m:lumKind(o)!=='lamp'};e.n++;c.set(k,e);String(o.acc||'').split(/[,;+]+/).map(s=>s.trim()).filter(Boolean).forEach(a=>acc.add(a))}
+    for(const o of q.sol.it){if(o.t==='lum'){if(o.off)continue;const G=gelOf(o);if(G)acc.add(G[1]);const k=[o.k||'Lumière',o.pw].filter(Boolean).join(' · '),e=c.get(k)||{n:0,m:lumKind(o)!=='lamp'};e.n++;c.set(k,e);String(o.acc||'').split(/[,;+]+/).map(s=>s.trim()).filter(Boolean).forEach(a=>acc.add(a))}
       else if(o.t==='cam')F.add(+o.f||35)}
     for(const[k,e]of c){const g=L.get(k);if(!g||g.n<e.n)L.set(k,{k,n:e.n,m:e.m})}}
   const all=[...L.values()].sort((a,b)=>a.k.localeCompare(b.k,'fr')),ls=a=>a.map(x=>x.n+' × '+x.k).join(', ');
@@ -2654,14 +2665,14 @@ const sE=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const SENSORS=[['s35','Super 35',24.9],['ff','Plein format (24 × 36)',36],['apsc','APS-C',23.5],['mft','Micro 4/3',17.3],['s16','Super 16',12.5]];
 const sensW=()=>(SENSORS.find(s=>s[0]===S.sens)||SENSORS[0])[2],solHalf=f=>Math.atan(sensW()/(2*Math.max(8,+f||35)));
 function solBox(o){switch(o.t){case'box':case'img':return[-o.w/2,-o.h/2,o.w,o.h];case'disc':return[-o.w/2,-o.w/2,o.w,o.w];case'win':return[-o.w/2,-7,o.w,14];case'door':return[0,-o.w,o.w,o.w+6];case'car':{const k=(+o.w||440)/440;return[-222*k,-92*k,444*k,184*k]}
-  case'txt':{const s=+o.s||28,w=Math.max(1,(o.lab||'').length)*s*.56;return[-w/2,-s*.65,w,s*1.3]}case'chr':return o.fig?[-21,-21,53,42]:[-26,-26,64,52];case'cam':return[-26,-18,54,36];case'lum':{const K=lumKind(o);return K==='lamp'?[-20,-26,46,52]:[-8,-34,16,68]}}return[-20,-20,40,40]}
+  case'txt':{const s=+o.s||28,w=Math.max(1,(o.lab||'').length)*s*.56;return[-w/2,-s*.65,w,s*1.3]}case'chr':return o.fig?[-21,-21,53,42]:[-26,-26,64,52];case'cam':return[-26,-18,54,36];case'lum':{const K=lumKind(o),H=lumHalf(o);return K==='lamp'?(lumOmni(o)?(lumLant(o)?[-22,-22,44,44]:[-16,-16,32,32]):[-20,-26,46,52]):[-8,-H-2,16,2*H+4]}}return[-20,-20,40,40]}
 function solShape(o,c,ghost){const g=ghost?' class="gh"':'';
   switch(o.t){
     case'box':return`<rect x="${-o.w/2}" y="${-o.h/2}" width="${o.w}" height="${o.h}" ${o.rd!=null?`rx="${(o.rd/100*o.w/2).toFixed(1)}" ry="${(o.rd/100*o.h/2).toFixed(1)}"`:`rx="${Math.min(10,o.w/5,o.h/5)}"`} class="sf"/>`+furArt(o);
     case'img':return`<image href="${o.src}" x="${-o.w/2}" y="${-o.h/2}" width="${o.w}" height="${o.h}" preserveAspectRatio="none" opacity="${(o.op??100)/100}"/>`;
     case'disc':return`<circle r="${o.w/2}" class="sf"/>`+furArt(o);
-    case'lum':{const K=lumKind(o);if(K==='refl')return`<rect x="-5" y="-32" width="10" height="64" rx="2" class="lrefl"/>`;if(K==='flag')return`<rect x="-5" y="-32" width="10" height="64" rx="2" class="lflag"/>`;if(K==='frame')return`<rect x="-5" y="-32" width="10" height="64" rx="2" class="lframe"/>`;
-      const M=lmod(o);return(o.beam!==false?lumBeam(o,M):'')+`<rect x="-18" y="-14" width="28" height="28" rx="4" class="lbody"/><rect x="10" y="-12" width="8" height="24" rx="2" class="llens"/>`+M[5]}
+    case'lum':{const K=lumKind(o),H=lumHalf(o);if(K==='refl')return`<rect x="-5" y="${-H}" width="10" height="${2*H}" rx="2" class="lrefl"/>`;if(K==='flag')return`<rect x="-5" y="${-H}" width="10" height="${2*H}" rx="2" class="lflag"/>`;if(K==='frame')return`<rect x="-5" y="${-H}" width="10" height="${2*H}" rx="2" class="lframe"/>`;
+      if(lumOmni(o))return(!o.off?lumGlow(o):'')+(lumLant(o)?'<circle r="19" class="llant"/><circle r="12.5" class="lrib"/><circle r="6" class="lrib"/>':'<circle r="13" class="lbody"/><circle r="6" class="llens"/>');const M=lmod(o);return(!o.off?lumBeam(o,M):'')+`<rect x="-18" y="-14" width="28" height="28" rx="4" class="lbody"/><rect x="10" y="-12" width="8" height="24" rx="2" class="llens"/>`+M[5]}
     case'win':return`<rect x="${-o.w/2}" y="-18" width="${o.w}" height="36" class="shitd"/><rect x="${-o.w/2}" y="-6" width="${o.w}" height="12" class="sw"/><line x1="${-o.w/2}" x2="${o.w/2}" y1="0" y2="0" class="sl"/>`;
     case'door':return`<g${o.f?' transform="scale(1 -1)"':''}><path d="M0 8L${o.w} 8L${o.w} 0A${o.w} ${o.w} 0 0 0 0 ${-o.w}Z" class="shitd"/><rect x="1" y="-7" width="${o.w-2}" height="14" class="sgap"/><path d="M${o.w} 0A${o.w} ${o.w} 0 0 0 0 ${-o.w}" class="sarc"/><line x1="0" y1="0" x2="0" y2="${-o.w}" class="sl"/></g>`;
     case'car':return`<g transform="scale(${(+o.w||440)/440})"><rect x="-220" y="-90" width="440" height="180" rx="62" class="sf"/><rect x="-110" y="-72" width="160" height="144" rx="22" class="sroof"/><path d="M70 -70Q100 0 70 70M-130 -72Q-152 0 -130 72" class="sl"/></g>`;
@@ -2671,7 +2682,7 @@ function solShape(o,c,ghost){const g=ghost?' class="gh"':'';
       if(o.cone&&!ghost)cone=camCone(o,col);
       return cone+`<g${g}><rect x="-24" y="-15" width="32" height="30" rx="5" fill="${col}" class="sbody"/><path d="M8 -7L26 -16L26 16L8 7Z" fill="${col}" class="sbody"/></g>`}}return''}
 const colOf=(q,pid)=>PCOL[pIdx(q,pid)%PCOL.length];
-function solLab(o,c){if(o.t==='lum'){const t=lumNum(o),w=t.length*9+14,d=lumTxt(o),lp=o.lp&&o.lp!=='h'?o.lp:'b',D=lumKind(o)==='lamp'?24:40;
+function solLab(o,c){if(o.t==='lum'){const t=lumNum(o),w=t.length*9+14,d=lumTxt(o),lp=o.lp&&o.lp!=='h'?o.lp:'b',D=lumKind(o)==='lamp'?24:Math.max(40,lumHalf(o)+8);
     const tg=lp==='t'?`0 ${-D-21}`:lp==='l'?`${-D-10-w/2} -10`:lp==='r'?`${D+10+w/2} -10`:`0 ${D}`,cp=lp==='t'?`y="${-D-30}"`:lp==='l'?`x="${-D-10}" y="34" style="text-anchor:end"`:lp==='r'?`x="${D+10}" y="34" style="text-anchor:start"`:`y="${D+38}"`;
     return`<g transform="translate(${tg})"><rect x="${-w/2}" y="0" width="${w}" height="21" rx="3" class="ltag"/><text y="11" class="stagt ltagt">${sE(t)}</text></g>`+(d&&!lpH(o)?`<text ${cp} class="scap lcap">${sE(d)}</text>`:'')}if((o.t==='box'||o.t==='disc')&&o.lab&&!FUR.some(f=>f[0]===o.lab&&furKey(o.lab)))return`<text class="stx slab" style="font-size:${Math.max(11,Math.min(18,(o.t==='disc'?o.w:Math.min(o.w,o.h*2.2))/5))}px">${sE(o.lab)}</text>`;if(o.t==='chr'){if(o.fig&&!o.n)return'';const f=o.fig?.8:1,lp=o.lp||'b',at=lp==='t'?'y="'+(-34*f)+'"':lp==='l'?'x="'+(-32*f)+'" y="6" style="text-anchor:end"':lp==='r'?'x="'+(32*f)+'" y="6" style="text-anchor:start"':'y="'+(o.fig?38:46)+'"';return`<text ${at} class="sname${o.fig?' sfign':''}">${sE(o.n)}</text>`}
   if(o.t==='cam'){const p=plan(c.q,o.p),t=p?c.sn+'.'+c.num[o.p]:'?',cap=o.cap!=null&&o.cap!==''?o.cap:p?[p.v,p.m].filter(Boolean).join(' · '):'';const w=t.length*9+14,lp=o.lp&&o.lp!=='h'?o.lp:'b';
@@ -2724,15 +2735,34 @@ const LUMP={'Fresnel':['650 W',['150 W','300 W','650 W','1 K','2 K','5 K'],'3200
 const LUMS=Object.keys(LUMP);
 // couleur du faisceau selon la température : orangé en tungstène, bleuté en lumière du jour
 const TCA=[[1900,[255,120,20]],[2700,[255,154,46]],[3200,[255,181,71]],[4300,[255,222,135]],[5000,[205,230,255]],[5600,[150,200,255]],[6500,[110,175,255]],[10000,[80,145,255]]];
-function lumCol(o){const m=/\d[\d\s.]*/.exec(String(o.tc||''));if(!m)return'';let K=parseFloat(m[0].replace(/[\s.]/g,''));if(!isFinite(K))return'';if(K<20)K*=1000;if(K<1000||K>20000)return'';
+// gélatines : décalage en mireds pour les correctrices, couleur fixe pour les autres
+const GELS=[['','Aucune'],['cto','CTO',159],['hcto','1/2 CTO',81],['qcto','1/4 CTO',42],['ctb','CTB',-131],['hctb','1/2 CTB',-68],['qctb','1/4 CTB',-30],['plg','Plus green','#8EDC6E'],['mng','Minus green','#EE84D6'],['amb','Ambre','#FFAE3D'],['rge','Rouge','#FF5148'],['blu','Bleu nuit','#4C78FF'],['lav','Lavande','#B49CFF']];
+const gelOf=o=>o.gel?GELS.find(g=>g[0]===o.gel):null;
+function lumCol(o){const G=gelOf(o);if(G&&typeof G[2]==='string')return G[2];const m=/\d[\d\s.]*/.exec(String(o.tc||''));let K=m?parseFloat(m[0].replace(/[\s.]/g,'')):NaN;if(isFinite(K)&&K<20)K*=1000;if(!isFinite(K)||K<1000||K>20000){if(!G)return'';K=G[2]>0?5600:3200}if(G)K=1e6/(1e6/K+G[2]);
   let i=TCA.findIndex(x=>x[0]>=K);if(i<=0)return'rgb('+TCA[i<0?TCA.length-1:0][1]+')';const[a,A]=TCA[i-1],[b,B]=TCA[i],f=(K-a)/(b-a);return'rgb('+A.map((v,j)=>Math.round(v+(B[j]-v)*f)).join(',')+')'}
 // un champ est rempli tout seul s'il est vide ou s'il vient d'un autre type (jamais si tu l'as écrit toi-même)
 const lumAuto=(k,v)=>v==null||v===''||(k==='a'&&v==40)||(k==='L'&&v==280)||Object.values(LUMP).some(P=>k==='pw'?P[0]===v||P[1].includes(v):P[{tc:2,a:3,L:4,acc:5}[k]]===v);
 function lumFill(o){const P=LUMP[o.k];if(!P)return;const[pw,,tc,a,L,acc]=P;for(const[k,v]of[['pw',pw],['tc',tc],['a',a],['L',L],['acc',acc]]){if(!lumAuto(k,o[k]))continue;if(v===''||v==null)delete o[k];else o[k]=v}}
 const lumKind=o=>/r[ée]flec|poly/i.test(o.k||'')?'refl':/drapeau|floppy|flag|n[ée]gatif/i.test(o.k||'')?'flag':/cadre|diffusion|butterfly|frame/i.test(o.k||'')?'frame':'lamp';
+// largeur réelle d'un réflecteur, drapeau ou cadre, d'après sa taille (Ø 107 cm, 2,4 × 2,4 m…) ; demi-longueur en cm
+// lampe du décor et lanterne : une ampoule qui éclaire tout autour (halo à 360°)
+const lumLant=o=>/lanterne|ballon|china/i.test(o.k||'');
+const lumOmni=o=>/practical|lampe du d[ée]cor|lanterne|ballon|china/i.test(o.k||'');
+function lumOmniVis(o){const L=lumL(o);return solVis(o,0,Math.PI,L*1.2,solObst(true,o))}
+function lumGlow(o){const L=lumL(o),R=(L*1.1).toFixed(0),col=lumCol(o)||'#ffcf3f',id='lg'+solId(o),V=lumOmniVis(o);
+  return`<defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${R}"><stop offset="0" stop-color="${col}" stop-opacity=".62"/><stop offset=".4" stop-color="${col}" stop-opacity=".26"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient><clipPath id="c${id}"><path d="${V.d}"/></clipPath></defs><g clip-path="url(#c${id})"><circle r="${R}" fill="url(#${id})" class="lbm"/></g>`}
+// portée automatique : la lumière baisse avec le carré de la distance, donc la portée suit la racine de la puissance ;
+// la softbox et la diffusion en mangent une partie, un faisceau resserré porte plus loin. Une portée écrite à la main reste fixe (o.Lm).
+const pwVal=s=>{s=String(s||'').replace(/(\d)\s+(?=\d{3}\b)/g,'$1').replace(',','.');let m=s.match(/(\d+(?:\.\d+)?)\s*K\b/);if(m)return+m[1]*1000;m=s.match(/(\d+(?:\.\d+)?)\s*W\b/i);if(m)return+m[1];m=s.match(/(\d+(?:\.\d+)?)\s*(cm|m)\b/);return m?(m[2]==='m'?m[1]*100:+m[1]):0};
+const LMODF={sb:.6,diff:.7,grid:.9};
+function lumLAuto(o){const P=LUMP[o.k],om=lumOmni(o),L0=P&&+P[4]?+P[4]:om?150:280,w=pwVal(o.pw),w0=pwVal(P?P[0]:'650 W');let L=L0*(w&&w0?Math.sqrt(w/w0):1);
+  if(!om){L*=LMODF[o.mod]||1;const a0=P&&+P[3]?+P[3]:40,a=+o.a||a0;L*=Math.max(.6,Math.min(1.8,Math.sqrt(a0/a)))}return Math.max(60,Math.min(3000,Math.round(L/10)*10))}
+const lLab=o=>o.Lm?'<button type="button" class="lauto" data-sa="lauto" data-tip="Revenir à la portée calculée d’après la puissance">auto</button>':'<i class="lauto on" data-tip="Calculée d’après le type, la puissance, le modificateur et l’ouverture">auto</i>';
+const lumL=o=>o.Lm&&+o.L?Math.max(60,+o.L):lumLAuto(o);
+const lumHalf=o=>{if(lumKind(o)==='lamp')return 32;const s=String(o.pw||''),m=s.replace(',','.').match(/\d+(?:\.\d+)?/);if(!m)return 32;let v=+m[0];if(!/cm/i.test(s)&&v<10)v*=100;return Math.max(20,Math.min(200,v/2))};
 const lumNum=o=>{const L=solIt().filter(x=>x.t==='lum');return'L'+(L.indexOf(o)+1)};
 const tcF=v=>{const s=String(v||'').trim(),m=s.match(/^(\d+(?:[.,]\d+)?)\s*k?$/i);return m?m[1]+' K':s};
-const lumTxt=o=>[o.k,o.pw,tcF(o.tc)].filter(Boolean).join(' · ');
+const lumTxt=o=>o.off?[o.k,'inactive'].filter(Boolean).join(' · '):[o.k,o.pw,tcF(o.tc),gelOf(o)?.[1]].filter(Boolean).join(' · ');
 // modificateurs : clé, nom, ouverture proposée (°), douceur du faisceau (0 à 1), avant du projecteur, dessin, icône
 const LMOD=[['','Aucun',0,.2,18,'','<rect x="3" y="8" width="11" height="8" rx="2"/><path d="M14 10h4v4h-4"/>'],
   ['vol','Volets',30,.1,18,'<path d="M18 -12L28 -24M18 12L28 24" class="ldoor"/>','<rect x="3" y="8" width="10" height="8" rx="2"/><path d="M13 9.5 19 5M13 14.5l6 4.5"/>'],
@@ -2743,21 +2773,31 @@ const LMOD=[['','Aucun',0,.2,18,'','<rect x="3" y="8" width="11" height="8" rx="
   ['grid','Nid d’abeille',25,.05,24,'<rect x="17" y="-13" width="7" height="26" class="lgrid"/><path d="M17 -6.5H24M17 0H24M17 6.5H24" class="ldoor" style="stroke-width:1.2"/>','<rect x="3" y="8" width="10" height="8" rx="2"/><path d="M15 6v12h4V6zM15 10h4M15 14h4"/>'],
   ['snoot','Snoot',12,.05,38,'<path d="M17 -8H38V8H17Z" class="lmod lmodd"/>','<rect x="3" y="8" width="9" height="8" rx="2"/><path d="M12 10h9v4h-9"/>'],
   ['diff','Diffusion',0,.7,52,'<path d="M50 -34V34" class="lfr"/>','<rect x="3" y="8" width="9" height="8" rx="2"/><path d="M19 4v16" stroke-dasharray="2.5 2.5"/>']];
+// modificateurs retirés de la liste : convertis vers la famille la plus proche, le nom exact passe dans les accessoires
+const LMODX={oct:'sb',strip:'sb',para:'sb',snoot:'grid'};
+function lumMig(){for(const q of S.seqs||[])for(const o of q.sol?.it||[]){if(o.t==='lum'&&o.Lm==null&&o.L!=null){const P=LUMP[o.k];o.Lm=+o.L!==280&&!(P&&+P[4]===+o.L)?1:0;if(!o.Lm)delete o.L}if(o.t!=='lum'||!LMODX[o.mod])continue;const n=(LMOD.find(m=>m[0]===o.mod)||[])[1];if(n&&!new RegExp(n,'i').test(o.acc||''))o.acc=o.acc?o.acc+', '+n:n;o.mod=LMODX[o.mod]}}
 const lmod=o=>LMOD.find(m=>m[0]===(o.mod||''))||LMOD[0];
 // faisceau : dégradé qui s'éteint avec la distance, bords plus ou moins doux selon le modificateur
-function lumBeam(o,M){const A0=Math.max(5,Math.min(170,+o.a||40)),L=Math.max(60,+o.L||280),x0=M[4],s=M[3],col=lumCol(o)||'#ffcf3f',id='lg'+String(o.id).replace(/[^\w-]/g,'');
+function lumBeam(o,M){const A0=Math.max(5,Math.min(170,+o.a||40)),L=lumL(o),x0=M[4],s=M[3],col=lumCol(o)||'#ffcf3f',id='lg'+String(o.id).replace(/[^\w-]/g,'');
   const arc=(deg,len)=>{const a=Math.min(178,deg)*Math.PI/360,ax=x0+len*Math.cos(a),ay=len*Math.sin(a);return`M${x0} 0L${ax.toFixed(1)} ${(-ay).toFixed(1)}A${len.toFixed(0)} ${len.toFixed(0)} 0 0 1 ${ax.toFixed(1)} ${ay.toFixed(1)}Z`};
   let p='';const n=s>.5?3:s>.15?2:0;for(let k=n;k>=1;k--)p+=`<path d="${arc(A0*(1+.2*k*s),L*(1+.05*k))}" fill="url(#${id})" opacity="${(.55/(k+1)).toFixed(2)}" class="lbm"/>`;
-  const V=lumVis(o);
+  const V=lumVis(o,M);
   return`<defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${x0}" cy="0" r="${(L*1.15).toFixed(0)}"><stop offset="0" stop-color="${col}" stop-opacity=".62"/><stop offset=".45" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient><clipPath id="c${id}"><path d="${V.d}"/></clipPath></defs><g clip-path="url(#c${id})">`+p+`<path d="${arc(A0,L)}" fill="url(#${id})" class="lbm"/></g>`}
 // obstacles : les murs arrêtent tout ; drapeaux et réflecteurs arrêtent la lumière ; portes et fenêtres laissent passer
 const solId=o=>String(o.id).replace(/[^\w-]/g,'');
 let solLive={};// positions en cours pendant l'animation
-function lumVis(o){const M=lmod(o),s=M[3],n=s>.5?3:s>.15?2:0,A0=Math.max(5,Math.min(170,+o.a||40)),L=Math.max(60,+o.L||280);return solVis(o,M[4],Math.min(1.565,A0*(1+.2*n*s)*Math.PI/360),L*1.2,solObst(true,o))}
+function lumVis(o,M=lmod(o)){s=M[3],n=s>.5?3:s>.15?2:0,A0=Math.max(5,Math.min(170,+o.a||40)),L=lumL(o);return solVis(o,M[4],Math.min(1.565,A0*(1+.2*n*s)*Math.PI/360),L*1.2,solObst(true,o))}
+// lumière relancée : un cadre de diffusion adoucit le faisceau qui le traverse, un réflecteur le renvoie en lumière douce
+function lumVirt(){const L=solIt(),out=[];for(const l of L){if(l.t!=='lum'||l.off||lumKind(l)!=='lamp')continue;const om=lumOmni(l),M=om?[0,0,0,1,0]:lmod(l),r=(l.r||0)*Math.PI/180,ox=l.x+M[4]*Math.cos(r),oy=l.y+M[4]*Math.sin(r),A=om?Math.PI:Math.max(5,Math.min(170,+l.a||40))*Math.PI/360*(1+.2*M[3]),Lr=lumL(l);
+  for(const m of L){if(m.t!=='lum'||m.off)continue;const K=lumKind(m);if(K!=='frame'&&K!=='refl')continue;const dx=m.x-ox,dy=m.y-oy,d=Math.hypot(dx,dy);if(d<10||d>Lr*1.1)continue;const wa=Math.atan2(dy,dx);let da=wa-r;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>A)continue;
+    if(rayD(ox,oy,wa,d,solObst(true,{skip:m.id}))<d-8)continue;let dir=wa;
+    if(K==='refl'){const mr=(m.r||0)*Math.PI/180,nx=Math.cos(mr),ny=Math.sin(mr),ix=dx/d,iy=dy/d,p=ix*nx+iy*ny;dir=Math.atan2(iy-2*p*ny,ix-2*p*nx)}
+    const f=Math.max(.55,1-d/(Lr*1.1));out.push({id:'v'+solId(l)+'_'+solId(m),x:m.x,y:m.y,r:dir*180/Math.PI,a:K==='frame'?120:100,L:Math.max(140,(Lr-d)*(K==='frame'?.9:.7)+80),tc:l.tc,gel:l.gel,skip:m.id,op:(K==='frame'?.9:.8)*f,M:[0,0,0,.95,8]})}}return out}
+const lumVirtSvg=()=>lumVirt().map(v=>`<g transform="translate(${v.x} ${v.y}) rotate(${v.r.toFixed(1)})" opacity="${v.op.toFixed(2)}" class="lvirt">${lumBeam(v,v.M)}</g>`).join('');
 function solObst(lum,self){const S=[],O=[],C=[];for(const w of solIt()){if(w.t==='wall'&&w.pts&&w.pts.length>1){for(let i=1;i<w.pts.length;i++)S.push([w.pts[i-1],w.pts[i]])}
     else if(w.t==='door'||w.t==='win')O.push(w);
     else if(lum&&w.t==='chr'){const p=solLive[w.id]||w;C.push([p.x,p.y,22])}
-    else if(lum&&w.t==='lum'&&w!==self&&(lumKind(w)==='flag'||lumKind(w)==='refl')){const r=(w.r||0)*Math.PI/180,sx=-Math.sin(r)*32,sy=Math.cos(r)*32;S.push([[w.x-sx,w.y-sy],[w.x+sx,w.y+sy]])}}
+    else if(lum&&w.t==='lum'&&w!==self&&w.id!==self?.skip&&!w.off&&(lumKind(w)==='flag'||lumKind(w)==='refl'||lumKind(w)==='frame')){const r=(w.r||0)*Math.PI/180,h=lumHalf(w),sx=-Math.sin(r)*h,sy=Math.cos(r)*h;S.push([[w.x-sx,w.y-sy],[w.x+sx,w.y+sy]])}}
   return{S,O,C}}
 function inOpen(px,py,O){for(const d of O){const r=(d.r||0)*Math.PI/180,c=Math.cos(r),s=Math.sin(r),lx=(px-d.x)*c+(py-d.y)*s,ly=-(px-d.x)*s+(py-d.y)*c;if(Math.abs(ly)<14&&(d.t==='door'?lx>=-4&&lx<=d.w+4:Math.abs(lx)<=d.w/2+4))return true}return false}
 function rayD(ox,oy,a,L,ob){const dx=Math.cos(a),dy=Math.sin(a);let best=L;for(const[P,Q]of ob.S){const ex=Q[0]-P[0],ey=Q[1]-P[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-9)continue;const qx=P[0]-ox,qy=P[1]-oy,t=(qx*ey-qy*ex)/den,u=(qx*dy-qy*dx)/den;if(t>1&&t<best&&u>=0&&u<=1&&!inOpen(ox+dx*t,oy+dy*t,ob.O))best=t}
@@ -2772,18 +2812,18 @@ function camCone(o,col){const h=solHalf(o.f),id='cg'+solId(o),V=solVis(o,26,h,CA
 // pendant l'animation et la vidéo, le champ suit la caméra et reste arrêté par les murs
 function solVisUp(g,x,y,ro){if(g.dataset.id)solLive[g.dataset.id]={x,y,r:ro};const P=g.querySelectorAll('[data-vis]');if(!P.length)return;const V=solVis({x,y,r:ro},26,+P[0].dataset.h,CAML,solObst(false));P.forEach(p=>p.setAttribute('d',p.dataset.vis==='c'?V.d:V.e))}
 function solShUp(root){if(!root||!Object.keys(solLive).length)return;const L=solIt();
-  if(L.some(o=>o.t==='chr'&&solLive[o.id]))for(const l of L){if(l.t!=='lum'||l.beam===false||lumKind(l)!=='lamp')continue;const cp=root.querySelector('[id="clg'+solId(l)+'"]');if(cp&&cp.firstElementChild)cp.firstElementChild.setAttribute('d',lumVis(l).d)}
+  if(L.some(o=>o.t==='chr'&&solLive[o.id]))for(const l of L){if(l.t!=='lum'||l.off||lumKind(l)!=='lamp')continue;const cp=root.querySelector('[id="clg'+solId(l)+'"]');if(cp&&cp.firstElementChild)cp.firstElementChild.setAttribute('d',(lumOmni(l)?lumOmniVis(l):lumVis(l)).d)}
   for(const o of L){if(o.t!=='chr')continue;const g=root.querySelector('[data-id="'+o.id+'"]');if(!g)continue;const q=Object.assign({},o,solLive[o.id]);for(const k of[0,1]){const e=g.querySelector('.clit'+k);if(e)e.innerHTML=chrLit(q,k)}}
   solLive={}}
 // personnage dans un faisceau : halo et reflet du côté de la lumière la plus forte
-function chrLit(o,top){let B=null;for(const l of solIt()){if(l.t!=='lum'||l.beam===false||lumKind(l)!=='lamp')continue;const M=lmod(l),r=(l.r||0)*Math.PI/180,ox=l.x+M[4]*Math.cos(r),oy=l.y+M[4]*Math.sin(r),dx=o.x-ox,dy=o.y-oy,d=Math.hypot(dx,dy),L=Math.max(60,+l.L||280);
-    if(d<1||d>L*1.1)continue;const wa=Math.atan2(dy,dx);let da=wa-r;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>Math.max(5,Math.min(170,+l.a||40))*Math.PI/360*(1+.2*M[3]))continue;
-    if(rayD(ox,oy,wa,d,solObst(true,l))<d-26)continue;const k=Math.max(.25,1-d/(L*1.1));if(!B||k>B.k)B={k,col:lumCol(l)||'#ffcf3f',a:Math.atan2(-dy,-dx)}}
+function chrLit(o,top){let B=null;for(const l of[...solIt(),...lumVirt()]){if(!l.M&&(l.t!=='lum'||l.off||lumKind(l)!=='lamp'))continue;const om=!l.M&&lumOmni(l),M=l.M||(om?[0,0,0,1,0]:lmod(l)),r=(l.r||0)*Math.PI/180,ox=l.x+M[4]*Math.cos(r),oy=l.y+M[4]*Math.sin(r),dx=o.x-ox,dy=o.y-oy,d=Math.hypot(dx,dy),L=lumL(l);
+    if(d<1||d>L*1.1)continue;const wa=Math.atan2(dy,dx);let da=wa-r;da=Math.atan2(Math.sin(da),Math.cos(da));if(!om&&Math.abs(da)>Math.max(5,Math.min(170,+l.a||40))*Math.PI/360*(1+.2*M[3]))continue;
+    if(rayD(ox,oy,wa,d,solObst(true,l))<d-26)continue;const k=Math.max(.25,1-d/(L*1.1))*(l.M?l.op:1);if(!B||k>B.k)B={k,col:lumCol(l)||'#ffcf3f',a:Math.atan2(-dy,-dx)}}
   if(!B)return'';const id='cl'+solId(o);
   if(!top)return`<defs><radialGradient id="${id}"><stop offset=".35" stop-color="${B.col}" stop-opacity="${(.45+.4*B.k).toFixed(2)}"/><stop offset="1" stop-color="${B.col}" stop-opacity="0"/></radialGradient></defs><circle r="${(40+18*B.k).toFixed(0)}" fill="url(#${id})" class="lbm"/>`;
   const a=B.a-(o.r||0)*Math.PI/180,p=t=>(23*Math.cos(t)).toFixed(1)+' '+(23*Math.sin(t)).toFixed(1);
   return`<path d="M${p(a-1.05)}A23 23 0 0 1 ${p(a+1.05)}" fill="none" stroke="${B.col}" stroke-width="2.5" stroke-linecap="round" opacity="${(.35+.3*B.k).toFixed(2)}" class="slit"/>`}
-const lmodRow=o=>{const M=lmod(o);return`<div class="sfld"><span>Modificateur · <b>${M[1]}</b></span><div class="slp lmods" role="group" aria-label="Modificateur">${LMOD.map(m=>`<button type="button" class="ic tog" data-sa="mod" data-v="${m[0]}" aria-pressed="${m===M}" aria-label="${m[1]}" data-tip="${m[1]}">${SVG(m[6])}</button>`).join('')}</div></div>`};
+const lmodRow=o=>{const M=lmod(o);return`<div class="sfld"><span>Modificateur · <b>${M[1]}</b></span><div class="slp lmods" role="group" aria-label="Modificateur">${LMOD.filter(m=>!LMODX[m[0]]).map(m=>`<button type="button" class="ic tog" data-sa="mod" data-v="${m[0]}" aria-pressed="${m===M}" aria-label="${m[1]}" data-tip="${m[1]}">${SVG(m[6])}</button>`).join('')}</div></div>`};
 // mobilier vu du dessus : dessin dans un carré de -50 à 50, étiré à la taille du meuble
 const FURK=[[/chevet|commode|armoire|biblio|meuble/,'cab'],[/\blits?\b/,'bed'],[/canape|sofa/,'sofa'],[/fauteuil/,'arm'],[/table ronde|gueridon/,'rtab'],[/table basse/,'low'],[/table/,'tab'],[/chaise/,'chair'],[/tabouret/,'stool'],[/bureau/,'desk'],[/plan de travail|comptoir|\bbar\b/,'cnt'],[/refrigerateur|frigo/,'fri'],[/cuisiniere|plaques? de cuisson/,'stv'],[/evier/,'snk'],[/baignoire/,'bath'],[/douche/,'shw'],[/lavabo/,'bas'],[/\bwc\b|toilettes?/,'wc'],[/tapis/,'rug'],[/plante/,'plant']];
 const furKey=l=>{const s=String(l||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const r=FURK.find(k=>k[0].test(s));return r?r[1]:''};
@@ -2832,10 +2872,11 @@ function solAspect(){const s=$('solsvg');if(!s)return;const W=s.clientWidth,H=s.
 function solK(){const s=$('solsvg');return s&&s.clientWidth?s.clientWidth/SVB().w:1}
 function drawSol(){const s=$('solsvg'),w=$('solw');if(!s||!w||!solQ())return;if(!solMulti())solMS.clear();const v=SVB();solKeep(v);s.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);
   w.innerHTML=solInner(solK())+solGd.map(([a,g,g2,g3,g4])=>a==='s'?`<line x1="${g}" y1="${g2}" x2="${g3}" y2="${g4}" class="sguide"/>`:a==='x'?`<line x1="${g}" y1="${v.y}" x2="${g}" y2="${v.y+v.h}" class="sguide"/>`:`<line x1="${v.x}" y1="${g}" x2="${v.x+v.w}" y2="${g}" class="sguide"/>`).join('')+'<line id="solprev" class="sprev" x1="0" y1="0" x2="0" y2="0" visibility="hidden"/><text id="solcote" class="scote" visibility="hidden"></text>';if(solWall&&solMouse)solPrevDraw()}
-function solInner(k){const c=solCtx(),hr=7/k,it=[...solIt()].sort((a,b)=>(LAY[a.t]||0)-(LAY[b.t]||0));let out='',paths='',top='',hnd='';
+function solInner(k){const c=solCtx(),hr=7/k,it=[...solIt()].sort((a,b)=>(LAY[a.t]||0)-(LAY[b.t]||0));let out='',paths='',top='',hnd='',vDone=0;
   const ms=solMulti();for(const o of it){const sel=ms?ms.includes(o.id):o.id===solSel,one=sel&&!ms;
     if(o.pts){const p=o.pts.map(p=>p.join(' ')).join(' '),op=o.op!=null&&o.op<100?` opacity="${o.op/100}"`:'';const dP=solHasR(o)?solRP(o.pts,o.rnd,o.t==='wall'&&solClosed(o.pts)):null,LN=(c,x='')=>dP?`<path d="${dP}" class="${c}"${x}/>`:`<polyline points="${p}" class="${c}"${x}/>`;const body=o.t==='arr'?solArr(o):LN('swall'+(o.dash?' dash':''));const gg=`<g data-id="${o.id}"${op}${o.lock&&!sel?' style="pointer-events:none"':''}>${body}${LN('shit')}</g>`;if(o.t==='arr')top+=gg;else out+=gg;
       if(sel){hnd+=LN('sselw',` stroke-width="${2/k}"`)+(o.t==='wall'&&one?solCotes(o,k):'');if(one){const pi=solPtI(),PI=solPtsI(),cl=solClosed(o.pts);o.pts.forEach((q,i)=>{if(cl&&i===o.pts.length-1)return;const on=PI.includes(i);hnd+=`<circle cx="${q[0]}" cy="${q[1]}" r="${on?hr*1.35:hr}" class="hnd${on?' hon':''}" data-h="v" data-i="${i}" stroke-width="${1.5/k}"/>`})}}continue}
+    if(o.t==='lum'&&!vDone){vDone=1;out+=lumVirtSvg()}
     const b=solBox(o);let deco='';
     if(sel){deco=`<rect x="${b[0]-6}" y="${b[1]-6}" width="${b[2]+12}" height="${b[3]+12}" class="ssel" stroke-width="${1.5/k}" stroke-dasharray="${5/k} ${4/k}"/>`;
       const rot=(o.t==='chr'||o.t==='cam'||o.t==='lum')?[70,0,30,0]:o.t==='txt'?null:o.t==='disc'?null:[0,b[1]-36,0,b[1]];
@@ -2843,7 +2884,7 @@ function solInner(k){const c=solCtx(),hr=7/k,it=[...solIt()].sort((a,b)=>(LAY[a.
       const rs=o.t==='box'||o.t==='img'?[o.w/2,o.h/2]:o.t==='car'?[b[0]+b[2],b[1]+b[3]]:o.t==='txt'?[b[0]+b[2]+4,b[1]+b[3]]:o.t==='win'||o.t==='disc'?[o.w/2,0]:o.t==='door'?[o.w,0]:null;
       if(rs&&one)deco+=`<rect x="${rs[0]-hr}" y="${rs[1]-hr}" width="${2*hr}" height="${2*hr}" class="hnd hs" data-h="rs" stroke-width="${1.5/k}"/>`}
     const rotTxt=o.t==='txt'?0:o.r||0;
-    const glyph=`<g data-id="${o.id}"${o.t!=='img'&&o.op!=null&&o.op<100?` opacity="${o.op/100}"`:''}${o.lock&&!sel?' style="pointer-events:none"':''} transform="translate(${o.x} ${o.y})"><g class="rot" transform="rotate(${rotTxt})">${solShape(o,c)}${deco}</g>${solLab(o,c)}${o.p2?`<g class="sbadge" transform="translate(-30 -30)"><circle r="10"/><text>1</text></g>`:''}</g>`;
+    const glyph=`<g data-id="${o.id}" data-t="${o.t}"${o.t==='lum'&&o.off?' class="loff"':''}${o.t!=='img'&&o.op!=null&&o.op<100?` opacity="${o.op/100}"`:''}${o.lock&&!sel?' style="pointer-events:none"':''} transform="translate(${o.x} ${o.y})"><g class="rot" transform="rotate(${rotTxt})">${solShape(o,c)}${deco}</g>${solLab(o,c)}${o.p2?`<g class="sbadge" transform="translate(-30 -30)"><circle r="10"/><text>1</text></g>`:''}</g>`;
     if(o.t==='chr'||o.t==='cam'){top+=glyph;
       if(o.p2){const P=solPos(o),pc=o.t==='chr'?(o.fig?'#B4AC9F':c.cc(o.n)):'#151515';for(let j=1;j<P.length;j++){const cv=solCurve(P[j-1],P[j]),q=P[j];paths+=`<path d="${cv.d}" class="spath ${o.t}" stroke="${pc}"/><path d="${o.t==='chr'?'M-2 -11L20 0L-2 11Z':'M0 -8L16 0L0 8Z'}" fill="${pc}" transform="translate(${cv.e[0].toFixed(1)} ${cv.e[1].toFixed(1)}) rotate(${cv.a.toFixed(1)})" class="sarw"/>`;
         top+=`<g data-p2="${o.id}" data-j="${j}" transform="translate(${q.x} ${q.y})"><g class="rot" transform="rotate(${q.r})">${solShape(o,c,true)}${one?`<line x1="30" y1="0" x2="70" y2="0" class="sgl" stroke-width="${1.2/k}"/><circle cx="70" cy="0" r="${hr}" class="hnd hr" data-h="r2" data-i="${j}" stroke-width="${1.5/k}"/>`:''}</g><g class="sbadge" transform="translate(-30 -30)"><circle r="10"/><text>${j+1}</text></g></g>`;
@@ -3237,15 +3278,21 @@ function solToolsHtml(c){const tb=t=>`<button class="ic tog stl" data-sa="tool" 
   const placed=new Set(solIt().filter(o=>o.t==='cam').map(o=>o.p)),here=new Set(solIt().filter(o=>o.t==='chr').map(o=>o.n));
   const chr=cast(c.q,c.names).map(n=>`<button class="spk${solTool==='chr:'+n?' on':''}" data-sa="tool" data-t="chr:${sE(n)}" title="Poser ${sE(n)} sur le plan"><i style="background:${c.cc(n)}"></i>${sE(n)}${here.has(n)?' ✓':''}</button>`).join('')+`<button class="spk sfig${solTool==='fig'?' on':''}" data-sa="tool" data-t="fig" title="Poser des figurants : un clic par figurant, Échap pour finir. Ils n’existent que sur le plan au sol."><i></i>+ figurant</button>`;
   const cams=c.num?info(c.q).order.map(pid=>{const p=plan(c.q,pid);return`<button class="spk cm${solTool==='cam:'+pid?' on':''}" data-sa="tool" data-t="cam:${pid}" title="Poser la caméra du plan ${c.sn}.${c.num[pid]} (${sE([p?.v,p?.m].filter(Boolean).join(' · '))})"><i style="background:${col(c.q,pid)}"></i>${c.sn}.${c.num[pid]}${placed.has(pid)?' ✓':''}</button>`}).join(''):'';
-  return`<div class="soltb"><div class="sgrp">${['sel','wall','door','win','box','disc','car','txt','arr','lum'].map(tb).join('')}<span class="ic tog sfurw" aria-pressed="${solTool.startsWith('fur:')}" data-tip="Mobilier prêt à l’emploi">${SVG('<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M5 17v2M19 17v2"/>')}<button type="button" class="sfur" data-furo aria-label="Mobilier prêt à l’emploi, aux tailles réelles" aria-haspopup="dialog"></button></span></div><div class="sgrp"><button class="ic" data-sa="bgimg" aria-label="Importer une image de fond" data-tip="Importer une image de fond (plan Illustrator, photo de drone…)">${SVG('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>')}</button><button class="ic tog" data-sa="mag" aria-pressed="${solMag}" aria-label="Aimantation" data-tip="${solMag?'Aimantation activée':'Aimantation désactivée'}${kS(KK('sol','mag'))}">${SVG('<path d="M6 3h4v8a2 2 0 0 0 4 0V3h4v8a6 6 0 0 1-12 0z"/><path d="M6 7h4M14 7h4"/>'+(solMag?'':'<path d="M3 3l18 18"/>'))}</button><button class="ic" data-sa="fit" aria-label="Recentrer" data-tip="Recentrer sur le dessin">${SVG(SI.fit)}</button><button class="ic" data-sa="play" aria-label="Jouer les mouvements" data-tip="Jouer les mouvements (positions 1 à 5)">${SVG(SI.play)}</button><button class="ic${solRec?' busy':''}" data-sa="png" aria-label="Exporter en image" data-tip="Exporter le plan en image ou en vidéo">${SVG(SI.png)}</button></div></div>
+  return`<div class="soltb"><div class="sgrp">${['sel','wall','door','win','box','disc','car','txt','arr','lum'].map(tb).join('')}<span class="ic tog sfurw" aria-pressed="${solTool.startsWith('fur:')}" data-tip="Mobilier prêt à l’emploi">${SVG('<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M5 17v2M19 17v2"/>')}<button type="button" class="sfur" data-furo aria-label="Mobilier prêt à l’emploi, aux tailles réelles" aria-haspopup="dialog"></button></span></div><div class="sgrp"><button class="ic" data-sa="bgimg" aria-label="Importer une image de fond" data-tip="Importer une image de fond (plan Illustrator, photo de drone…)">${SVG('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>')}</button><button class="ic tog" data-sa="mag" aria-pressed="${solMag}" aria-label="Aimantation" data-tip="${solMag?'Aimantation activée':'Aimantation désactivée'}${kS(KK('sol','mag'))}">${SVG('<path d="M6 3h4v8a2 2 0 0 0 4 0V3h4v8a6 6 0 0 1-12 0z"/><path d="M6 7h4M14 7h4"/>'+(solMag?'':'<path d="M3 3l18 18"/>'))}</button><span class="svww"><button class="ic tog" data-sa="vwm" aria-pressed="${solVw!=='all'}" aria-haspopup="menu" aria-expanded="false" aria-label="Affichage : ${SVW.find(x=>x[0]===solVw)[1]}" data-tip="Affichage : tout, caméras seules ou lumière seule">${SVG(EYE)}</button><span class="svwm" role="menu" hidden>${SVW.map(([v,l,i])=>`<button type="button" role="menuitemradio" data-sa="vw" data-v="${v}" aria-checked="${solVw===v}">${SVG(i)}${l}</button>`).join('')}</span></span><button class="ic" data-sa="fit" aria-label="Recentrer" data-tip="Recentrer sur le dessin">${SVG(SI.fit)}</button><button class="ic" data-sa="play" aria-label="Jouer les mouvements" data-tip="Jouer les mouvements (positions 1 à 5)">${SVG(SI.play)}</button><button class="ic${solRec?' busy':''}" data-sa="png" aria-label="Exporter en image" data-tip="Exporter le plan en image ou en vidéo">${SVG(SI.png)}</button></div></div>
   <div class="solpk"><span class="lbl">Personnages</span>${chr}<span class="lbl">Caméras</span>${cams||'<span class="hint">Aucun plan dans cette séquence.</span>'}</div>`}
+let solVw=localStorage.getItem('cisel-solvw')||'all';
+const EYE='<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',EYEX='<path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-2.6 3.5M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/>';
+const SVW=[['all','Tout afficher',EYE],['cam','Caméras seules','<rect x="2" y="7" width="13" height="10" rx="2"/><path d="m15 11 6-3v8l-6-3"/>'],['lum','Lumière seule',SI.lum]];
+function solVwSet(v){solVw=v;try{localStorage.setItem('cisel-solvw',v)}catch(_){}const cv=$('app').querySelector('.solcv');if(cv){cv.classList.remove('vw-cam','vw-lum');if(v!=='all')cv.classList.add('vw-'+v)}$('app').querySelectorAll('[data-sa=vw]').forEach(x=>x.setAttribute('aria-checked',x.dataset.v===v));const m=$('app').querySelector('[data-sa=vwm]');if(m){m.setAttribute('aria-pressed',v!=='all');m.setAttribute('aria-label','Affichage : '+SVW.find(x=>x[0]===v)[1])}solVwMenu(false)}
+function solVwMenu(open){const m=$('app').querySelector('.svwm'),b=$('app').querySelector('[data-sa=vwm]');if(!m)return;m.hidden=!open;b?.setAttribute('aria-expanded',open)}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest?.('.svww'))solVwMenu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('app').querySelector('.svwm:not([hidden])')){e.stopPropagation();solVwMenu(false)}},true);
 function solHtml(){if(!solSeq||!seq(solSeq))solSeq=S.seqs[0].id;const c=solCtx();
-  return`<div class="sol${showSc?' scon':''}"><nav class="solseq" aria-label="Séquences">${solSeqList()}</nav><div class="solmain">${solToolsHtml(c)}<div class="solcv${solTool!=='sel'?' placing':''}"><svg id="solsvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan au sol de la séquence ${c.sn}"><style>${SOLCSS}</style><defs><pattern id="sgd" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" class="sgdl"/></pattern></defs>
+  return`<div class="sol${showSc?' scon':''}"><nav class="solseq" aria-label="Séquences">${solSeqList()}</nav><div class="solmain">${solToolsHtml(c)}<div class="solcv${solTool!=='sel'?' placing':''}${solVw!=='all'?' vw-'+solVw:''}"><svg id="solsvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan au sol de la séquence ${c.sn}"><style>${SOLCSS}</style><defs><pattern id="sgd" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" class="sgdl"/></pattern></defs>
   <rect class="sgrid" x="-20000" y="-20000" width="40000" height="40000" fill="url(#sgd)"/><g id="solw"></g></svg><input type="file" id="solFile" accept="image/*" hidden></div></div><aside class="solsc scn" aria-label="Scénario de la séquence"><div class="scnh"><span id="solscT"></span><span class="scbt">${chnBtn(solSeq)}</span></div><div class="scb" id="solscB"></div></aside><aside class="solins" id="solins"></aside></div>`}
 function solScHtml(q){if(!q?.sc)return'<p class="hint">Pas de texte de scénario pour cette séquence.</p>';const o=solSel&&(q.sol?.it||[]).find(x=>x.id===solSel),pid=o&&o.t==='cam'?o.p:null,P=pid?q.rows.filter(r=>r.p===pid).map(r=>[need(r),dls(r)]):[];
   return scLines(q).map(({c,t})=>{if(c==='gap')return'<div class="gap"></div>';const n=norm(t),hit=c!=='sh'&&c!=='sp'&&P.some(([nd,ls])=>hitR(n,nd,ls)||(c==='dl'&&n.length>=8&&ls.some(l=>l.length>=4&&n.includes(l))));return'<div class="'+c+(hit?' hit':'')+'">'+(c==='sh'?esc(t):chMark(t))+'</div>'}).join('')}
 function solScPaint(){const b=$('solscB');if(!b||!showSc)return;const q=seq(solSeq);$('solscT').textContent='Scénario · SÉQ. '+SQN(q);b.innerHTML=solScHtml(q);b.querySelector('.hit')?.scrollIntoView({block:'nearest'})}
-const SOLCSS=`.sgdl{fill:none;stroke:#ececec;stroke-width:1;vector-effect:non-scaling-stroke}.sgrid{fill-opacity:1}
+const SOLCSS=`.llant{fill:#FBF5E6;stroke:#BFAE84;stroke-width:1.6}.lrib{fill:none;stroke:#CDBE96;stroke-width:1.1}.lvirt{pointer-events:none}.loff>.rot{opacity:.38}.loff .sname,.loff text{opacity:.6}.sgdl{fill:none;stroke:#ececec;stroke-width:1;vector-effect:non-scaling-stroke}.sgrid{fill-opacity:1}
 .swall{fill:none;stroke:#151515;stroke-width:8;stroke-linecap:square;stroke-linejoin:miter}.shit{fill:none;stroke:transparent;stroke-width:26}.swall.dash{stroke-dasharray:22 12;stroke-linecap:butt}.sarrl{fill:none;stroke-linecap:round;stroke-linejoin:round}.sarrt{font:700 16px Arial,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:4px}
 .sf{fill:#e4e8ec;stroke:#9aa3ab;stroke-width:2.5}.sroof{fill:#d3d9df;stroke:#9aa3ab;stroke-width:1.5}.sw{fill:#fff;stroke:#151515;stroke-width:2}.sl{stroke:#555;stroke-width:2;fill:none}
 .sgap{fill:#fff}.sarc{fill:none;stroke:#b8bec4;stroke-width:1.5}
@@ -3366,11 +3413,11 @@ function insSol(){solScPaint();const el=$('solins');if(!el)return;const c=solCtx
   if(o.t==='txt')h+=F('Taille',num('s',o.s||28,'min="8" max="300" step="2"'));
   if(o.t==='car')h+=F('Longueur (cm)',num('w',o.w||440,'min="150" max="1500" step="10"'));
   if(o.t==='door')h+=`<button class="sm" data-sa="flip">Inverser l’ouverture</button>`;
-  if(o.t==='lum'){const K=lumKind(o);h=`<h4>Lumière ${lumNum(o)}</h4>`+F('Type',`<input type="text" data-sf="k" data-sug="lum" autocomplete="off" value="${sE(o.k||'')}" placeholder="Choisir ou écrire un type">`)+(K==='lamp'?lmodRow(o):'')+
+  if(o.t==='lum'){const K=lumKind(o);h=`<h4 class="lh4"><span class="lnum">Lumière ${lumNum(o)}</span><button type="button" class="ic tog loffb" data-sa="loff" aria-pressed="${!!o.off}" aria-label="${o.off?'Remettre en service':'Mettre de côté'}" data-tip="${o.off?'Remettre en service':'Mettre de côté : la lumière reste sur le plan, grisée, sans éclairer ni compter dans le matériel'}">${SVG(o.off?EYEX:EYE)}</button></h4>`+F('Type',`<input type="text" data-sf="k" data-sug="lum" autocomplete="off" value="${sE(o.k||'')}" placeholder="Choisir ou écrire un type">`)+(K==='lamp'&&!lumOmni(o)?lmodRow(o):'')+
     `<div class="srow">${F(K==='lamp'?'Puissance':'Taille',`<input type="text" data-sf="pw" data-sug="pw" autocomplete="off" value="${sE(o.pw||'')}" placeholder="${K==='lamp'?'650 W, 1,2K, 2×4 ft…':'Ø 107 cm, 2,4 × 2,4 m…'}">`)}${F('Température',`<input type="text" data-sf="tc" data-sug="tc" autocomplete="off" value="${sE(o.tc||'')}" placeholder="3200 K">`)}</div>`+
-    F('Diffusion, gélatine, accessoires',`<input type="text" data-sf="acc" value="${sE(o.acc||'')}" placeholder="Ex. 1/2 CTO, 216, softbox, nid d’abeille">`)+
-    (K==='lamp'?`<div class="srow">${F('Ouverture (°)',num('a',o.a||40,'min="5" max="170" step="5"'))}${F('Portée (cm)',num('L',o.L||280,'min="60" step="20"'))}<label class="sck"><input type="checkbox" data-sf="beamoff"${o.beam===false?' checked':''}> Masquer</label></div>`:'')+
-    F('Rôle, intention',`<input type="text" data-sf="note" value="${sE(o.note||'')}" placeholder="Ex. key sur Léa, contre-jour fenêtre">`)+solLp(o,'Place du texte',true)}
+    (K==='lamp'?`<div class="srow">${F('Gélatine',`<select data-sf="gel">${GELS.map(g=>`<option value="${g[0]}"${(o.gel||'')===g[0]?' selected':''}>${g[1]}</option>`).join('')}</select>`)}</div>`:'')+
+    (K==='lamp'?`<div class="srow">${lumOmni(o)?'':F('Ouverture (°)',num('a',o.a||40,'min="5" max="170" step="5"'))}${F(`Portée (cm) <span class="lLab">${lLab(o)}</span>`,num('L',lumL(o),'min="60" step="10"'))}</div>`:'')+
+    F('Rôle, intention',`<input type="text" data-sf="note" value="${sE(o.note||'')}" placeholder="Ex. key sur Léa, contre-jour fenêtre">`)+`<label class="sfld sacc" data-tip="Ajouté au matériel de la feuille de service"><span>Autres accessoires</span><input type="text" data-sf="acc" value="${sE(o.acc||'')}" placeholder="216, grid cloth, pied, sac de sable…"></label>`+solLp(o,'Place du texte',true)}
   if(o.t==='img'){h=`<h4>Image de fond</h4><p class="hint">${sE(o.name||'')}</p>`+`<div class="srow">${F('Largeur réelle (cm)',num('w',o.w,'min="50" step="10"'))}${F('Hauteur (cm)',`<input type="number" value="${o.h}" disabled>`)}</div>`+F('Opacité',`<input type="range" min="10" max="100" step="5" data-sf="op" value="${o.op??100}">`)+`<p class="hint">Pour l’échelle : mesure un mur connu et ajuste la largeur réelle. Coin rouge : agrandir. Poignée ronde : tourner.</p><button class="sm" data-sa="repimg">Remplacer l’image…</button>`}
   if(o.t==='wall')h+=`<label class="sck"><input type="checkbox" data-sf="dash"${o.dash?' checked':''}> Pointillés (cloison, mur bas, limite de décor…)</label>`;
   if(o.t==='arr'){h+=F('Texte (facultatif)',`<input type="text" data-sf="lab" value="${sE(o.lab||'')}" placeholder="Ex. entrée de Léa, sens de circulation">`)+`<div class="sfld"><span>Couleur</span><div class="scols">${ACOL.map(([c,n])=>`<button class="scol" data-sa="acol" data-c="${c}" style="--c:${c}" aria-label="${n}" aria-pressed="${(o.col||'#151515')===c}" title="${n}"></button>`).join('')}</div></div>`+F('Épaisseur',num('sw',o.sw||4,'min="1" max="30" step="1"'))+`<label class="sck"><input type="checkbox" data-sf="dash"${o.dash?' checked':''}> Pointillés</label><label class="sck"><input type="checkbox" data-sf="crv"${o.crv?' checked':''}> Courbe (à partir de 3 points)</label><label class="sck"><input type="checkbox" data-sf="two"${o.two?' checked':''}> Pointe aux deux bouts</label>`}
@@ -3444,9 +3491,12 @@ async function solPng(){const s=$('solsvg');if(!s||!solIt().length){setEtat('Le 
   catch(e){console.error(e);setEtat(e?.code==='declined'?'Export annulé.':'L’image n’a pas pu être créée.')}}
 $('app').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!b)return;const a=b.dataset.sa,it=solIt(),o=it.find(x=>x.id===solSel);
   if(a==='seq'){const was=solSeq;solSeq=b.dataset.s;solSel=null;solWall=null;solTool='sel';render();if(!calm()&&was!==solSeq){$('app').querySelector('.solq.on')?.classList.add('pop');$('app').querySelector('.solcv')?.classList.add('swap')}return}
-  if(a==='tool'){if(solWall)solEndWall();solTool=solTool===b.dataset.t?'sel':b.dataset.t;solRefresh();return}
+  if(a==='tool'){const tt=b.dataset.t||'';if(solVw==='lum'&&tt.startsWith('cam:')||solVw==='cam'&&tt==='lum')solVwSet('all');if(solWall)solEndWall();solTool=solTool===b.dataset.t?'sel':b.dataset.t;solRefresh();return}
   if(a==='mag'){solMagT();return}
   if(a==='fit'){solVB[solSeq]=solFit();solAspect();drawSol();return}
+  if(a==='vwm'){solVwMenu($('app').querySelector('.svwm')?.hidden);return}
+  if(a==='loff'){const o=solIt().find(x=>x.id===solSel);if(!o)return;snap(true);if(o.off)delete o.off;else o.off=true;touched();drawSol();insSol();setEtat(o.off?'Lumière '+lumNum(o)+' mise de côté.':'Lumière '+lumNum(o)+' remise en service.');return}
+  if(a==='vw'){solVwSet(b.dataset.v);setEtat(SVW.find(x=>x[0]===solVw)[1]+' sur le plan au sol.');return}
   if(a==='lp'){if(!o)return;snap(true);const v=b.dataset.v;if(v==='h'){const H=lpH(o);if(o.lp==='h')delete o.lp;if(H)delete o.lh;else o.lh=1}else if(v==='b')delete o.lp;else o.lp=v;touched();drawSol();insSol();return}
   if(a==='play'){solPlay();return}
   if(a==='tk'){solTk[b.dataset.k]=!solTk[b.dataset.k];insSol();document.querySelector('#solins [data-sa=tk][data-k='+b.dataset.k+']')?.focus();return}
@@ -3466,6 +3516,7 @@ $('app').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!
   if(a==='clear'){if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Confirmer : tout effacer';setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent='Tout effacer'}},3000);return}snap(true);solQ().sol={it:[]};solSel=null;touched();solRefresh();return}
   if(!o)return;snap(true);
   if(a==='flip')o.f=!o.f;
+  if(a==='lauto'){delete o.Lm;delete o.L}
   if(a==='mod'){const v=b.dataset.v,m=LMOD.find(x=>x[0]===v);if(v)o.mod=v;else delete o.mod;if(m&&m[2])o.a=m[2]}
   if(a==='foc')o.f=+b.dataset.v;
   if(a==='acol')o.col=b.dataset.c;
@@ -3479,11 +3530,14 @@ $('app').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!
 $('app').addEventListener('input',e=>{const t=e.target,k=t.dataset.sf;if(!k||k==='copy')return;const o=solIt().find(x=>x.id===solSel);if(!o)return;snap();
   if(o.t==='img'&&k==='w'){const v=parseFloat(t.value);if(!isFinite(v)||v<10)return;o.w=v;o.h=Math.round(v/(o.ar||1));touched();drawSol();const hh=t.closest('.srow')?.querySelector('[disabled]');if(hh)hh.value=o.h;return}
   if(k==='op'){o.op=+t.value;touched();drawSol();return}
+  if(k==='L'&&o.t==='lum'){const v=parseFloat(t.value);if(!isFinite(v)||v<10)return;o.L=v;o.Lm=1;const s=t.closest('.sfld')?.querySelector('.lLab');if(s)s.innerHTML=lLab(o);touched();drawSol();return}
+  if(k==='gel'){if(t.value)o.gel=t.value;else delete o.gel;touched();drawSol();return}
   if(k==='rd'){o.rd=+t.value;touched();drawSol();return}
   if(k==='rnd'){const n=o.pts.length,cl=solClosed(o.pts),v=+t.value;o.rnd=o.rnd||[];for(const j of solPtsI())if(cl||(j>0&&j<n-1))o.rnd[j]=v;if(!o.rnd.some(x=>x>0))delete o.rnd;const b=$('rndv');if(b)b.textContent=v?v+' cm':'aucun';touched();drawSol();return}
   if(k==='lock'){if(t.checked)o.lock=true;else delete o.lock;touched();drawSol();return}
   if(k==='beamoff')o.beam=!t.checked;else if(t.type==='checkbox')o[k]=t.checked;else if(t.type==='number'){const v=parseFloat(t.value);if(!isFinite(v))return;o[k]=k==='r'?((v%360)+360)%360:v}else o[k]=t.value;
-  if(k==='p'||k==='n'&&!o.fig){touched();solRefresh();return}if(k==='k'&&o.t==='lum'){touched();drawSol();const H=document.querySelector('#solins h4');if(H)H.textContent='Lumière '+lumNum(o);return}touched();drawSol()});
+  if(o.t==='lum'&&!o.Lm&&(k==='pw'||k==='a'||k==='k')){const i=document.querySelector('#solins [data-sf=L]');if(i&&i!==t)i.value=lumL(o)}
+  if(k==='p'||k==='n'&&!o.fig){touched();solRefresh();return}if(k==='k'&&o.t==='lum'){touched();drawSol();const H=document.querySelector('#solins h4 .lnum');if(H)H.textContent='Lumière '+lumNum(o);return}touched();drawSol()});
 $('app').addEventListener('change',e=>{const t=e.target;if(t.dataset.sens!==undefined){snap(true);if(t.value==='s35')delete S.sens;else S.sens=t.value;touched();drawSol();setEtat('Capteur '+t.selectedOptions[0].text+' : le champ de toutes les caméras est recalculé.');return}if(t.dataset.fur!==undefined){if(solWall)solEndWall();solTool=t.value?'fur:'+t.value:'sel';solRefresh();return}if(t.dataset.sf==='k'){const o=solIt().find(x=>x.id===solSel);if(o?.t==='lum'&&LUMP[o.k]){lumFill(o);touched();drawSol()}insSol();return}if(t.dataset.tk){solTk[t.dataset.tk]=t.checked;insSol();return}if(t.dataset.sf!=='copy')return;solSrc=t.value||null;insSol()});
 // reprendre d'une autre séquence : le décor, les personnages présents dans cette séquence, ou les lumières
 let solSrc=null,solTk={dec:true,chr:true,lum:true};
@@ -3803,7 +3857,7 @@ async function roExport(){if(!S.seqs.length){setEtat('Rien à exporter : le déc
 if(RO){document.documentElement.classList.add('ro');dirty=false;
   const lockF=()=>{const A=$('app');if(A){A.querySelectorAll('input,textarea').forEach(i=>{if(i.type==='checkbox'||i.type==='radio')i.disabled=true;else if(i.type!=='file')i.readOnly=true});A.querySelectorAll('select').forEach(s=>{s.disabled=true})}if($('titre'))$('titre').readOnly=true};
   new MutationObserver(lockF).observe(document.body,{childList:true,subtree:true});lockF();
-  const OKA=new Set(['fold','dfold','gosol','zoom','chn','miss','fds','pdtpdf','rappdf','cmore','gorap','rapopen','rapday','rapall','rapback','rapsort','rapsw','tps']),OKS=new Set(['seq','fit','play','png','lp','tk','take']),OKD=new Set(['fold','sc']);
+  const OKA=new Set(['fold','dfold','gosol','zoom','chn','miss','fds','pdtpdf','rappdf','cmore','gorap','rapopen','rapday','rapall','rapback','rapsort','rapsw','tps']),OKS=new Set(['seq','fit','play','png','vw','vwm','lp','tk','take']),OKD=new Set(['fold','sc']);
   document.addEventListener('click',e=>{const b=e.target.closest?.('#app [data-act],#app [data-sa],#app [data-dp]');if(!b)return;const ok=b.dataset.act?OKA.has(b.dataset.act):b.dataset.sa?OKS.has(b.dataset.sa):OKD.has(b.dataset.dp);if(!ok){e.preventDefault();e.stopImmediatePropagation()}},true);
   addEventListener('keydown',e=>{const inF=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''),m=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
     if((m&&k.length===1&&'zyxvdsn'.includes(k))||(!inF&&(e.key==='Delete'||e.key==='Backspace'||(!m&&!e.altKey&&k.length===1&&!/[0-9]/.test(k))||(view==='sol'&&/^Arrow/.test(e.key))))||(e.altKey&&/^Arrow(Up|Down)$/.test(e.key))){e.preventDefault();e.stopImmediatePropagation()}},true);
