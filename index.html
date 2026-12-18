@@ -189,7 +189,7 @@ input[list]::-webkit-calendar-picker-indicator{display:none!important}
 .addwho{width:150px;font:14px "Source Sans 3",sans-serif;color:inherit;background:transparent;border:1px dashed color-mix(in srgb,currentColor 45%,transparent);border-radius:99px;padding:3px 10px}
 .addwho::placeholder{color:inherit;opacity:.7}
 .castline{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font-size:14px;color:var(--mut)}
-.castline b{color:var(--ink)}
+.castline b{color:var(--ink)}.castline{align-items:center}.castline .ic.fold{width:24px;height:24px;min-width:0;padding:0;margin:0 -12px 0 -4px;display:inline-grid;place-items:center}.castline .ic.fold svg{width:16px;height:16px}.castline.fold>span:not(.cl0){display:none}.castline .ic.fold svg{transition:transform .3s cubic-bezier(.2,.8,.2,1)}.castline.fold .ic.fold svg{transform:rotate(-90deg)}
 body.wide .wrap{max-width:max(1760px,94vw)}
 /* plan au sol : toute la largeur de la fenêtre, pour que le plan grandisse avec elle */
 body.vsol .wrap{max-width:none}
@@ -343,7 +343,7 @@ fieldset.wide{grid-column:1/-1}
 .boxb .sp1{flex:1}
 .allck{display:flex;gap:6px;justify-content:flex-end;margin:-6px 0 -6px}.exph{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.exph h2{margin:0}.exph .allck{margin:0}.allck button{font-size:13px;padding:3px 10px;min-height:28px}
 .opts label{margin:0 -8px;padding:0 8px;border-radius:8px;transition:background-color .15s ease}.box .opts label.osub{padding-left:32px}.opts label:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}.opts label input{transition:transform .15s ease}.opts label:hover input{transform:scale(1.08)}
-.box button,#askTab button{transition:background-color .15s ease,border-color .15s ease,transform .15s ease,box-shadow .15s ease,filter .15s ease}.box button:not(.pri):not(:disabled):hover{background:color-mix(in srgb,var(--ink) 6%,var(--bg))}.box button.pri:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.12);box-shadow:0 7px 16px -8px color-mix(in srgb,var(--acc) 85%,transparent)}[role=dialog] .bt button{transition:background-color .15s ease,border-color .15s ease,transform .15s ease,box-shadow .15s ease,filter .15s ease}[role=dialog] .bt button:not(.pri):not(:disabled):hover{background:color-mix(in srgb,var(--ink) 6%,var(--bg))}[role=dialog] .bt button.pri:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.12);box-shadow:0 7px 16px -8px color-mix(in srgb,var(--acc) 85%,transparent)}[role=dialog] .bt button:not(:disabled):active{transform:translateY(0) scale(.98)}#impList label{transition:background-color .15s ease}#impList label:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}.box button:not(:disabled):active,#askTab button:active{transform:translateY(0) scale(.98)}#askTab .tch button:hover{background:color-mix(in srgb,var(--ink) 4%,var(--bg));transform:translateY(-1px)}
+.box button,#askTab button{transition:background-color .15s ease,border-color .15s ease,transform .15s ease,box-shadow .15s ease,filter .15s ease}.box button:not(.pri):not(:disabled):hover{background:color-mix(in srgb,var(--ink) 6%,var(--bg))}.box button.pri:not(:disabled):hover{transform:translateY(-1px);filter:brightness(.86) saturate(1.1);box-shadow:0 7px 16px -8px color-mix(in srgb,var(--acc) 85%,transparent)}[role=dialog] .bt button{transition:background-color .15s ease,border-color .15s ease,transform .15s ease,box-shadow .15s ease,filter .15s ease}[role=dialog] .bt button:not(.pri):not(:disabled):hover{background:color-mix(in srgb,var(--ink) 6%,var(--bg))}[role=dialog] .bt button.pri:not(:disabled):hover{transform:translateY(-1px);filter:brightness(.86) saturate(1.1);box-shadow:0 7px 16px -8px color-mix(in srgb,var(--acc) 85%,transparent)}[role=dialog] .bt button:not(:disabled):active{transform:translateY(0) scale(.98)}#impList label{transition:background-color .15s ease}#impList label:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}.box button:not(:disabled):active,#askTab button:active{transform:translateY(0) scale(.98)}#askTab .tch button:hover{background:color-mix(in srgb,var(--ink) 4%,var(--bg));transform:translateY(-1px)}
 #expMsg{margin:0;min-height:1.2em}
 @media(max-width:820px){
 .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr)}
@@ -1228,8 +1228,12 @@ function paint(q,quiet){const a=$('sc-'+q.id),b=a?.querySelector('.scb');if(!b||
   const m=$('mn-'+q.id);if(m){const[t,c]=missTxt(q);m.textContent=t;m.className=c}
   const h=b.querySelector('.hit');if(h&&!quiet)a.scrollTo({top:Math.max(0,h.offsetTop-a.clientHeight/3),behavior:'smooth'})}
 // --- rendu
+let castFd=false;try{castFd=localStorage.getItem('cisel-castfold')==='1'}catch(e){}
 function castLine(){const names=allNames(),c=new Map();for(const q of S.seqs)for(const n of cast(q,names))c.set(n,(c.get(n)||0)+1);
-  $('castline').innerHTML=c.size?'<span>Personnages :</span>'+[...c].map(([n,k])=>`<span><b>${esc(n)}</b> ${k} séq.</span>`).join(''):''}
+  const el=$('castline'),fd=castFd&&c.size>0;el.classList.toggle('fold',fd);
+  el.innerHTML=c.size?'<button class="ic fold" id="castFold" aria-expanded="'+!fd+'" aria-label="'+(fd?'Afficher':'Réduire')+' la liste des personnages" data-tip="'+(fd?'Afficher':'Réduire')+'">'+IC.chev+'</button><span class="cl0">Personnages :'+(fd?' <b>'+c.size+'</b>':'')+'</span>'+[...c].map(([n,k])=>`<span><b>${esc(n)}</b> ${k} séq.</span>`).join(''):''}
+// liste des personnages repliable (longs scénarios) ; mémorisé sur cet ordinateur
+$('castline').addEventListener('click',e=>{if(!e.target.closest('#castFold'))return;castFd=!castFd;try{localStorage.setItem('cisel-castfold',castFd?'1':'0')}catch(e){}castLine();$('castFold')?.focus()});
 $('stats').addEventListener('click',e=>{if(e.target.closest('#stOk'))openRap(0)});$('stats').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.id==='stOk'){e.preventDefault();openRap(0)}});
 function stats(){castLine();const{pl,mo,t,ok}=totals();
   if(!$('stP')){$('stats').innerHTML=`<div class="st main"><b id="stP"></b><span>plans à tourner</span></div><div class="st ok" id="stOk" hidden role="button" tabindex="0" data-tip="Voir le rapport de script"><b></b><span>plans tournés</span></div><div class="st"><b id="stM"></b><span>coupes au montage</span></div><div class="st"><b id="stT"></b><span>durée estimée</span></div><div class="st"><b id="stS"></b><span>séquences</span></div>`;}
@@ -2039,7 +2043,7 @@ function seqCast(sc,names,gen){const T=foldA(sc.split('\n').map(l=>l.replace(/^\
     for(let i=0;i<tk.length;i++){if(!tl[i].startsWith(st)||tk[i][0]===tk[i][0].toUpperCase())continue;
       for(let j=Math.max(0,i-4);j<=Math.min(tk.length-1,i+4);j++){if(!props.some(p=>p.includes(tl[j])))continue;const a=Math.min(i,j),b=Math.max(i,j),mid=act.slice(tk[a].index+tk[a][0].length,tk[b].index);if(mid.includes(',')&&!/[.!?;:«»]/.test(mid))return true}}return false};
   return f.filter(x=>!x[2]||!near(x[1])).sort((x,y)=>x[0]-y[0]).map(x=>cap(x[1]))}
-function impShow(){const n=impBl.length;$('impSel').hidden=!n;$('impOk').disabled=!n;if(!n)return;
+function impShow(){const n=impBl.length;$('impSel').hidden=!n;$('impOk').disabled=!n;if(!n){$('impOk').textContent='Importer';return}
   $('impCount').textContent=n+' séquence'+(n>1?'s':'')+' trouvée'+(n>1?'s':'');$('impA').max=$('impB').max=n;
   $('impList').innerHTML=impBl.map((b,i)=>'<label><input type="checkbox" data-i="'+i+'"'+(b.on!==false?' checked':'')+'><b>'+(i+1)+'.</b><span class="h">'+esc(b.h||'Tout le texte (sans en-tête)')+'</span><span class="c">'+esc(b.cast.join(', '))+'</span></label>').join('');impCnt()}
 function impCnt(){const k=impBl.filter(b=>b.on!==false).length;$('impOk').disabled=!k;$('impOk').textContent=k?'Importer '+k+' séquence'+(k>1?'s':''):'Aucune séquence cochée'}
@@ -2119,7 +2123,7 @@ $('impOk').onclick=()=>{const sel=impBl.filter(b=>b.on!==false);if(!sel.length)r
   if(mode==='new'){const t=($('impTx').value.match(/^\s*(.+)/)||[])[1]||'';S={titre:impName||(t&&!isHead(t)?t.trim().slice(0,80):'Sans titre'),exemple:false,savedAt:S.savedAt,imgs:false,seqs:sel.map(mk)}}
   else if(mode==='add'){S.seqs=S.seqs.filter(q=>q.h||q.rows.length||q.sc).concat(sel.map(mk))}
   else sel.forEach((b,i)=>{let q=S.seqs[i];if(!q){S.seqs.push(mk(b));return}q.sc=b.sc;if(!q.h)q.h=b.h;if(!q.cast)q.cast=b.cast});
-  showSc=true;editSc=null;hl=null;try{localStorage.setItem('decoupage-sc','1')}catch(e){}$('imp').hidden=true;touched();render();
+  showSc=true;editSc=null;hl=null;try{localStorage.setItem('decoupage-sc','1')}catch(e){}$('imp').hidden=true;impReset();touched();render();
   setEtat(sel.length+' séquence'+(sel.length>1?'s':'')+' importée'+(sel.length>1?'s':'')+(mode==='new'?' dans un nouveau découpage':mode==='add'?' à la suite':'')+'. Annulable avec ↶.')};
 function undo(){if(!hist.length){setEtat('Rien à annuler.');return}fut.push(JSON.stringify(S));S=JSON.parse(hist.pop());lastSnap=0;touched(true);render();setEtat('Annulé.')}
 function redo(){if(!fut.length){setEtat('Rien à rétablir.');return}hist.push(JSON.stringify(S));S=JSON.parse(fut.pop());lastSnap=0;touched(true);render();setEtat('Rétabli.')}
