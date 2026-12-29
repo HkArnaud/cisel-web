@@ -14,7 +14,7 @@
 <meta charset="utf-8" data-own>
 <meta name="color-scheme" content="light only" data-own>
 <meta name="viewport" content="width=device-width, initial-scale=1" data-own>
-<script id="apprPre" data-own>try{const L=localStorage,v=L.getItem('cisel-style'),at=v===null||v==='atelier',dk=L.getItem('cisel-theme')==='dark',z={s:.9,l:1.12}[L.getItem('cisel-zoom')],H=document.documentElement;H.classList.toggle('atelier',at);H.classList.toggle('nuit',at&&dk);H.classList.toggle('dark',dk&&!at);if(z)H.style.zoom=z}catch(e){}</script>
+<script id="apprPre" data-own>document.documentElement.classList.add('atelier');document.documentElement.classList.remove('dark');try{const L=localStorage,z={s:.9,l:1.12}[L.getItem('cisel-zoom')],H=document.documentElement;H.classList.toggle('nuit',L.getItem('cisel-theme')==='dark');if(z)H.style.zoom=z}catch(e){}</script>
 <title data-own>Cisel</title>
 
 <link href="vendor/fonts.css" rel="stylesheet" data-own>
@@ -404,7 +404,7 @@ fieldset.wide{grid-column:1/-1}
 .solins{border:1px solid var(--line);border-radius:6px;padding:12px;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:14px}
 @media(min-width:1001px){.sol{grid-template-columns:190px minmax(0,1fr) 0px 246px;transition:grid-template-columns .3s ease}.sol.scon{grid-template-columns:170px minmax(0,1fr) 300px 250px}}.solsc{min-width:0;transition:opacity .25s ease}.sol:not(.scon) .solsc{opacity:0;padding:0;border-width:0;overflow:hidden;pointer-events:none}@media(max-width:1000px){.sol:not(.scon) .solsc{display:none}}.solsc.scn{position:static;top:auto;max-height:none;height:auto;min-height:0;border-top:1px solid var(--line);border-radius:6px;font-size:13px;padding:0 14px 14px}.solsc .scb .dl{padding:0 4%}
 .solins h4{margin:0;font:700 20px "Barlow Condensed",sans-serif}.solins .hint{margin:0;color:var(--mut);font-size:13px}.solins ul.hint{padding-left:18px;display:grid;gap:4px}
-.saxp{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.saxs{display:flex;align-items:center;gap:8px;width:100%;font-size:13px;color:var(--mut)}.saxs .sfld{flex:1;min-width:0}.saxs select{width:100%;min-width:0}.saxo{display:flex;flex-direction:column;gap:6px;width:100%}.saxo .sm{text-align:left;width:100%}.saxo b{color:var(--acc)}.saxw{padding:9px 11px;border-radius:8px;background:color-mix(in srgb,var(--acc) 9%,transparent);font-size:13px;display:grid;gap:6px}.saxo .sf b{color:#B06A14}html.dark .saxo .sf b,html.nuit .saxo .sf b{color:#E5A552}.saxw.sf{background:color-mix(in srgb,#D98A2B 14%,transparent)}.saxw p{margin:0}.saxw.ok{background:var(--soft)}
+.saxp{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.saxs{display:flex;align-items:center;gap:8px;width:100%;font-size:13px;color:var(--mut)}.saxs .sfld{flex:1;min-width:0}.saxs select{width:100%;min-width:0}.saxo{display:flex;flex-direction:column;gap:6px;width:100%}.saxo .sm{text-align:left;width:100%}.saxo b{color:var(--acc)}.saxw{padding:9px 11px;border-radius:8px;background:color-mix(in srgb,var(--acc) 9%,transparent);font-size:13px;display:grid;gap:6px}.saxo .sf b{color:#B06A14}html.nuit .saxo .sf b{color:#E5A552}.saxw.sf{background:color-mix(in srgb,#D98A2B 14%,transparent)}.saxw p{margin:0}.saxw.ok{background:var(--soft)}
 .solins .skd{border-top:1px solid var(--line);border-bottom:1px solid var(--line);interpolate-size:allow-keywords}
 .solins .skd summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:8px 0;font-size:13px;font-weight:600;color:var(--ink);user-select:none}
 .solins .skd summary::-webkit-details-marker{display:none}
@@ -438,7 +438,7 @@ fieldset.wide{grid-column:1/-1}
 .dch.dro.cosl{cursor:pointer;min-height:0;box-shadow:none;color:var(--ink);font:600 14px "Source Sans 3",sans-serif;padding:1px 10px}.dch.dro.cosl small{font-weight:400;font-size:13px;color:var(--mut)}.dch.dro.cosl:hover{border-color:var(--mut)}
 @media(max-width:600px){.cosg{grid-template-columns:1fr}}
 html.atelier .cosr>.seqh::before{display:none}html.atelier .depw .cosg .cosc .cosc-f:not(:hover,:focus){background-color:transparent!important}
-html .cosh .ic[data-cos=ok][aria-pressed=true]{background:#2f8a4e!important;color:#fff!important}html .cosh .ic[data-cos=ok][aria-pressed=true] svg{stroke:#fff}html :is(.cosb,.cosr) [data-tip]::after{display:none!important}
+html .cosh .ic[data-cos=ok][aria-pressed=true]{background:#2f8a4e!important;color:#fff!important}html .cosh .ic[data-cos=ok][aria-pressed=true] svg{stroke:#fff}html :is(.cosb,.cosr) [data-tip]::after,html #exp label[data-tip]::after{display:none!important}html.nuit .impbar input[type=number]{background:var(--bg);color:var(--ink);color-scheme:dark}
 html.ro :is(.cosf,.cosa,.cosp figure span,.cosr .dall,[data-cos=del]){display:none!important}
 .dep .seqh .dmeta{font-size:13px;opacity:.75}
 .dep .seqh .dall{margin-left:auto;background:var(--bg)}
@@ -681,9 +681,6 @@ button.ic.sv.svok{background:#1f9d55!important;color:#fff!important}
 /* Paramètres › Affichage : taille du texte et thème */
 .prseg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;gap:2px;margin:0 0 6px}.prseg button{min-height:28px;height:28px;padding:0 12px;border:0;border-radius:6px;background:none;font:600 13px "Source Sans 3",sans-serif;color:var(--mut);box-shadow:none}.prseg button:hover{color:var(--ink)}.prseg button[aria-pressed=true]{background:var(--ink);color:#fff}
 /* thème sombre : toute la page est inversée, les images reprennent leurs vraies couleurs */
-html.dark{filter:invert(1) hue-rotate(180deg) contrast(.9)}
-html.dark img,html.dark video,html.dark canvas,html.dark image{filter:invert(1) hue-rotate(180deg)}
-html.dark .ovl,html.dark #prm,html.dark #qDlg,html.dark #dkDlg,html.dark .srch{background:rgba(255,255,255,.3)!important}
 
 /* Découpage en fiches (v1.1) */
 .grid:not(.fi) ::placeholder{color:transparent}
@@ -868,7 +865,7 @@ html.atelier .sbc{background:#FFFEFB;box-shadow:0 14px 28px -22px rgba(60,50,30,
 .sbh [data-tip]{position:relative}.sbh [data-tip]:hover::after{left:-4px;right:auto;top:calc(100% + 6px);transform:none;letter-spacing:normal;font-weight:500}
 .sbg.sbdragging .sbc{transition:transform .18s ease}.sbg.sbdragging .sbc.drg{transition:none;position:relative;z-index:3;box-shadow:0 10px 28px rgba(0,0,0,.2)}.sbg.sbdragging .sbc.drg .sbgr{opacity:1;color:var(--ink)}.sbc.got{animation:sbgot 1.4s ease}@keyframes sbgot{0%,35%{box-shadow:0 0 0 3px var(--ink)}}.seq.sbdrop{outline:2px dashed var(--ink);outline-offset:3px}
 #app.dvs-r .seq,#app.dvs-r .newseq{animation:dvsR .32s cubic-bezier(.2,.7,.2,1)}#app.dvs-l .seq,#app.dvs-l .newseq{animation:dvsL .32s cubic-bezier(.2,.7,.2,1)}@keyframes dvsR{from{opacity:.8;transform:translateX(22px)}}@keyframes dvsL{from{opacity:.8;transform:translateX(-22px)}}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease}.clg{view-transition-name:dvbar;position:relative;z-index:6}html.dark .clg{view-transition-name:none}::view-transition-group(dvbar){animation-duration:.2s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease}.clg{view-transition-name:dvbar;position:relative;z-index:6}::view-transition-group(dvbar){animation-duration:.2s}
 .dvw:not(.sbz){position:relative}
 .dvw button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}.dvw:not(.sbz) button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--ink) 9%,transparent)!important}.sbfmt{transition:background-color .15s}.sbfmt:hover{background:color-mix(in srgb,var(--ink) 9%,var(--soft))}
 html.nuit .dvth,html.nuit .dvw.sbz button[aria-pressed=true]{background:#45463E;box-shadow:0 1px 2px rgba(0,0,0,.5)}html.nuit .dvw button[aria-pressed=true]{color:#fff}html.nuit .dvw button:not([aria-pressed=true]):hover{color:var(--ink)}.dvth{position:absolute;top:3px;left:3px;width:32px;height:26px;border-radius:6px;background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.12);transform:translateX(calc(var(--i)*34px));transition:transform .3s cubic-bezier(.2,.7,.2,1);pointer-events:none}.dvw:not(.sbz) button{position:relative;z-index:1}.dvw:not(.sbz) button[aria-pressed=true]{background:none!important;box-shadow:none!important}.sbi.drag{outline:2px dashed var(--ink);outline-offset:-4px}.sbi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -895,7 +892,7 @@ html:has(#ani){overflow:hidden}body:has(#ani) .ftip{background:#EDEAE2;color:#14
 </style>
 <script type="application/json" id="claude-artifacts-manifest" data-own>{"permissions":["full-access"]}</script>
 <style id="atelierCss">
-/* Paramètres › Affichage › Style : Atelier — écran seulement, les impressions et PDF restent classiques */
+/* style Atelier, le seul depuis la 1.2 — écran seulement, les impressions et PDF gardent l’habillage de base */
 @media screen{
 /* Cisel · thème Atelier : même mise en page, autre habillage */
 html.atelier{--bg:#F7F5F0;--ink:#23221F;--mut:#6B675E;--line:#E0DBD0;--soft:#F0EDE6;--bar:#ECE8DF;--barink:#23221F;--acc:#B8452E;--paper:#FFFEFB;--field:#FFFFFF;background:#F7F5F0!important}
@@ -1114,6 +1111,7 @@ html.atelier .tps .tl{background:linear-gradient(135deg,var(--pc),color-mix(in s
       <label data-tip="Une page A4 paysage par groupe de 6 plans, au format du projet"><input type="checkbox" id="oSb"> Planche storyboard</label>
       <label><input type="checkbox" id="oSol" checked> Plans au sol</label>
       <label><input type="checkbox" id="oDep"> Fiches de dépouillement</label>
+      <label data-tip="Les tenues de chaque personnage, avec leurs photos, pour les séquences cochées"><input type="checkbox" id="oCos"> Costumes</label>
     </fieldset>
     <fieldset><legend>Scénario</legend>
       <label><input type="radio" name="oSc" value="non" checked> Sans le scénario</label>
@@ -2524,7 +2522,7 @@ function hlpBody(t){
   if(t==='start')return '<ol>'+[['Importer le scénario','Fichier › Importer un scénario (Ctrl+I) : PDF, Word, Final Draft, Fountain ou texte. Cisel trouve les séquences : vérifie la liste avant d’importer.'],
       ['Découper','Dans chaque séquence, ajoute les plans (touche '+KK('dec','plan')+') : valeur, mouvement, action, dialogue, durée. Le scénario reste à côté ('+KK('dec','sc')+') et Cisel souligne les répliques pas encore utilisées. Sélectionne une phrase du scénario pour en faire un plan.'],
       ['Storyboard','Dans la planche storyboard, ▶ lit l’animatique : chaque image reste à l’écran la durée de sa coupe. Espace : lecture et pause, flèches : coupe suivante ou précédente.'],
-      ['Costumes','Dans le Dépouillement, onglet Costumes : ajoute une tenue, glisse ou colle tes photos, puis clique sur les séquences où elle est portée. La tenue apparaît ensuite sur la feuille de service.'],
+      ['Costumes','Dans le Dépouillement, onglet Costumes : ajoute une tenue, glisse ou colle tes photos, puis clique sur les séquences où elle est portée. La tenue apparaît ensuite sur la feuille de service, et tu peux ajouter les costumes à l’export PDF.'],
       ['Storyboarder','Pour reprendre ou mettre à jour tes dessins, glisse '+(DK?.pathOf?'le fichier .storyboarder (ou son dossier)':'le dossier du projet Storyboarder, pas seulement le fichier .storyboarder,')+' sur la séquence, dans la planche storyboard.'],
       ['Par axe','Chaque axe une seule fois, dans l’ordre où tu les tourneras : c’est la liste du plateau.'],
       ['Plan au sol','Le décor, les personnages et les caméras de chaque séquence, avec jusqu’à 5 positions. ▶ joue les mouvements ; le bouton d’export donne une image ou une vidéo.'],
@@ -2610,7 +2608,7 @@ const solLegSync=()=>{const l=$('oSolLeg')?.closest('label');if(l){l.hidden=$('o
 $('oSol')?.addEventListener('change',solLegSync);
 function openExp(){if($('oSeqCol'))$('oSeqCol').checked=showCol;let o={};try{o=S.prefs?.pdf||JSON.parse(localStorage.getItem(OK_PDF)||'{}')}catch(e){}
   $('oImg').closest('label').hidden=!S.imgs;$('oSol').closest('label').hidden=!S.seqs.some(solHas);
-  for(const id of ['oRecap','oTab','oCast','oPlans','oCol','oImg','oSb','oSol','oDep','oSolLeg'])if(id in o&&$(id))$(id).checked=o[id];solLegSync();
+  $('oCos').checked=false;for(const id of ['oRecap','oTab','oCast','oPlans','oCol','oImg','oSb','oSol','oDep','oCos','oSolLeg'])if(id in o&&$(id))$(id).checked=o[id];solLegSync();$('oCos').closest('label').hidden=!cosAll().length;
   if(o.sc)document.querySelector(`input[name="oSc"][value="${o.sc}"]`).checked=true;
   if(o.or)document.querySelector(`input[name="oOr"][value="${o.or}"]`).checked=true;
   if(o.cols)document.querySelectorAll('[data-col]').forEach(c=>c.checked=o.cols.includes(c.dataset.col));
@@ -2621,9 +2619,9 @@ function openExp(){if($('oSeqCol'))$('oSeqCol').checked=showCol;let o={};try{o=S
 // séquences du PDF : « de … à … » et tout cocher / tout décocher, à part des options
 $('exp').addEventListener('click',e=>{const b=e.target.closest('[data-sqa]');if(!b)return;const v=b.dataset.sqa==='1';document.querySelectorAll('#oSeqs [data-seq]').forEach(x=>x.checked=v);if(v){$('oSqA').value=1;$('oSqB').value=S.seqs.length}});
 $('exp').addEventListener('change',e=>{if(!e.target.matches('#oSqA,#oSqB'))return;const n=S.seqs.length,a=Math.min(n,Math.max(1,+$('oSqA').value||1)),z=Math.min(n,Math.max(a,+$('oSqB').value||a));$('oSqA').value=a;$('oSqB').value=z;document.querySelectorAll('#oSeqs [data-seq]').forEach((x,i)=>x.checked=i+1>=a&&i+1<=z)});
-function readOpts(){const o={recap:$('oRecap').checked,tab:$('oTab').checked,cast:$('oCast').checked,plans:$('oPlans').checked,col:$('oCol').checked,seqCol:!!$('oSeqCol')?.checked,img:!!S.imgs&&$('oImg').checked,sol:S.seqs.some(solHas)&&$('oSol').checked,dep:$('oDep').checked,sb:$('oSb').checked,solLeg:!!$('oSolLeg')?.checked,sc:radio('oSc'),or:radio('oOr'),
+function readOpts(){const o={recap:$('oRecap').checked,tab:$('oTab').checked,cast:$('oCast').checked,plans:$('oPlans').checked,col:$('oCol').checked,seqCol:!!$('oSeqCol')?.checked,img:!!S.imgs&&$('oImg').checked,sol:S.seqs.some(solHas)&&$('oSol').checked,dep:$('oDep').checked,cos:cosAll().length>0&&$('oCos').checked,sb:$('oSb').checked,solLeg:!!$('oSolLeg')?.checked,sc:radio('oSc'),or:radio('oOr'),
   cols:[...document.querySelectorAll('[data-col]:checked')].map(c=>c.dataset.col)};
-  try{const PP=({oRecap:o.recap,oTab:o.tab,oCast:o.cast,oPlans:o.plans,oCol:o.col,oImg:$('oImg').checked,oSol:$('oSol').checked,oDep:$('oDep').checked,oSb:$('oSb').checked,oSolLeg:o.solLeg,sc:o.sc,or:o.or,cols:o.cols,seqOff:[...document.querySelectorAll('[data-seq]:not(:checked)')].map(c=>c.dataset.seq)}),js=JSON.stringify(PP);localStorage.setItem(OK_PDF,js);if(JSON.stringify(S.prefs?.pdf||null)!==js){S.prefs=S.prefs||{};S.prefs.pdf=PP;touched(true)}}catch(e){}
+  try{const PP=({oRecap:o.recap,oTab:o.tab,oCast:o.cast,oPlans:o.plans,oCol:o.col,oImg:$('oImg').checked,oSol:$('oSol').checked,oDep:$('oDep').checked,oCos:$('oCos').checked,oSb:$('oSb').checked,oSolLeg:o.solLeg,sc:o.sc,or:o.or,cols:o.cols,seqOff:[...document.querySelectorAll('[data-seq]:not(:checked)')].map(c=>c.dataset.seq)}),js=JSON.stringify(PP);localStorage.setItem(OK_PDF,js);if(JSON.stringify(S.prefs?.pdf||null)!==js){S.prefs=S.prefs||{};S.prefs.pdf=PP;touched(true)}}catch(e){}
   o.seqs=[...document.querySelectorAll('[data-seq]:checked')].map(c=>c.dataset.seq);return o}
 const closeExp=()=>{if(!$('exp').hidden)readOpts();$('exp').hidden=true;$('expBtn').focus()};
 $('expBtn').onclick=openExp;$('expBtn').dataset.tip='Exporter en PDF · Ctrl+E';{const s=$('impBtn')?.querySelector('svg');if(s)s.innerHTML='<path d="M8.5 8V5a2 2 0 0 1 2-2h5.5l5.5 5.5V19a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-1"/><path d="M16 3v5.5h5.5"/><path d="M2 13h10"/><path d="m9 10 3 3-3 3"/><path d="M15 12.5h3M15 16.5h3"/>'}$('expNo').onclick=closeExp;
@@ -2655,7 +2653,7 @@ function scLines(q){let mode='ac';return (q.sc||'').split('\n').map(l=>{const t=
   if(isHead(t)){mode='ac';c='sh'}else if(isCut(t)){mode='ac';c='cut'}else if(isSpk(t)){mode='dl';c='sp'}else c=mode;return{c,t}})}
 const loadIm=(src,max=600,qu=.82)=>new Promise(ok=>{if(!src)return ok(null);const i=new Image();i.onload=()=>{try{const k=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));
   const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);ok({d:c.toDataURL('image/jpeg',qu),w:c.width,h:c.height})}catch(e){ok(null)}};i.onerror=()=>ok(null);i.src=src});
-async function pdfImages(o){const IM=new Map();if(o.sol)for(const q of S.seqs)if(o.seqs.includes(q.id)&&solHas(q)){const g=await solImage(q);if(g)IM.set('sol:'+q.id,g)}const R=sbRatio();for(const q of S.seqs)if(o.seqs.includes(q.id))for(const p of q.plans){const s=imSrc(p);if(!s)continue;if(o.img){const g=await loadIm(s);if(g)IM.set(p.id,g)}}if(o.sb){const C=new Map();for(const q of S.seqs)if(o.seqs.includes(q.id)){const M=rowIms(q);for(const r of q.rows){const s=M[r.id].src;if(!s)continue;if(!C.has(s))C.set(s,await sbCrop(s,R));const g=C.get(s);if(g)IM.set('sb:'+r.id,g)}}}return IM}
+async function pdfImages(o){const IM=new Map();if(o.sol)for(const q of S.seqs)if(o.seqs.includes(q.id)&&solHas(q)){const g=await solImage(q);if(g)IM.set('sol:'+q.id,g)}const R=sbRatio();for(const q of S.seqs)if(o.seqs.includes(q.id))for(const p of q.plans){const s=imSrc(p);if(!s)continue;if(o.img){const g=await loadIm(s);if(g)IM.set(p.id,g)}}if(o.sb){const C=new Map();for(const q of S.seqs)if(o.seqs.includes(q.id)){const M=rowIms(q);for(const r of q.rows){const s=M[r.id].src;if(!s)continue;if(!C.has(s))C.set(s,await sbCrop(s,R));const g=C.get(s);if(g)IM.set('sb:'+r.id,g)}}}if(o.cos)await cosIms(IM);return IM}
 const sbRatio=()=>{const v=(SBF.find(f=>f[0]===(S.fmt||'16:9'))||SBF[0])[1].split('/').map(Number);return v.length>1?v[0]/v[1]:v[0]};
 // image recadrée au format du projet (comme à l'écran)
 const sbCrop=(src,R,max=760)=>new Promise(ok=>{const i=new Image();i.onload=()=>{try{const w=i.naturalWidth,h=i.naturalHeight;let sw=w,sh=w/R;if(sh>h){sh=h;sw=h*R}const k=Math.min(1,max/Math.max(sw,sh)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(sw*k));c.height=Math.max(1,Math.round(sh*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,(w-sw)/2,(h-sh)/2,sw,sh,0,0,c.width,c.height);ok({d:c.toDataURL('image/jpeg',.82),w:c.width,h:c.height})}catch(e){ok(null)}};i.onerror=()=>ok(null);i.src=src});
@@ -2730,7 +2728,7 @@ function buildPdf(o,IM){
         didParseCell:d=>{if(d.section!=='body')return;const g=IM.get(order[d.row.index]);if(o1&&d.column.index===1&&g)d.cell.styles.minCellHeight=Math.min(110,(CD.im[1]-6)*g.h/g.w+8);if(o.col&&d.column.index===0)d.cell.styles.fillColor=pRGB(q,order[d.row.index])},
         didDrawCell:d=>{if(o1&&d.section==='body'&&d.column.index===1)drawIm(d,IM.get(order[d.row.index]))}});
       y=doc.lastAutoTable.finalY+18}}
-  if(o.sb){pdfSb(doc,o,IM,sel,doc.getNumberOfPages()===1&&y===TOP);if(o.dep){doc.addPage('a4',o.or==='p'?'portrait':'landscape');y=TOP}}
+  if(o.sb){pdfSb(doc,o,IM,sel,doc.getNumberOfPages()===1&&y===TOP);if(o.dep||o.cos){doc.addPage('a4',o.or==='p'?'portrait':'landscape');y=TOP}}
   if(o.dep){ensure(60);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(...INK);doc.text('Dépouillement',M,y+12);y+=26;
     for(const{q,sn}of sel){const D=q.dep||{},body=[['Rôles',depRoles(q,names).join(', ')||'—'],...DEPC.map(([c,l])=>[l,(D[c]||[]).map(x=>x.n+(x.k?' ('+x.k+')':'')).join(', ')||'—'])].map(r=>r.map(tx));
       ensure(70);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(...INK);doc.text(tx(`SÉQ. ${sn}   ${(q.h||'').toUpperCase()}`),M,y+10);y+=16;
@@ -2738,10 +2736,11 @@ function buildPdf(o,IM){
     const L=depList(),rows=[];for(const[c,l]of DEPC)for(const e of L[c].values())rows.push([l,e.n+(e.k?' ('+e.k+')':''),e.s.join(', ')].map(tx));
     if(rows.length){ensure(70);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...INK);doc.text('Tout le film, par catégorie',M,y+10);y+=16;
       doc.autoTable({...tableStyle,startY:y,margin:{left:M,right:M,top:TOP,bottom:BOT},head:[['Catégorie','Élément','Séquences']],body:rows,columnStyles:{0:{cellWidth:130},2:{cellWidth:90}}});y=doc.lastAutoTable.finalY+18}}
+  if(o.cos){if(y>PH*.4){doc.addPage();y=TOP}doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(...INK);doc.text('Costumes',M,y+14);y+=36;if(!cosList(o.seqs).length){doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...MUT);doc.text(tx('Aucune tenue dans les séquences choisies.'),M,y+6)}else cosDraw(doc,y,IM,o.seqs)}
   const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);const ph=doc.internal.pageSize.getHeight(),pw=doc.internal.pageSize.getWidth();doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(140);doc.text(tx(S.titre||''),M,ph-20);doc.text(`${i} / ${n}`,pw-M,ph-20,{align:'right'})}
   return doc}
 $('pdf').onclick=async()=>{const o=readOpts();if(!o.seqs.length){setEtat('Coche au moins une séquence.');return}
-  if(!o.tab&&!o.plans&&!o.sol&&!o.dep&&!o.sb&&o.sc==='non'){setEtat('Rien à mettre dans le PDF : coche le tableau, la liste par axe, la planche, le dépouillement ou le scénario.');return}
+  if(!o.tab&&!o.plans&&!o.sol&&!o.dep&&!o.cos&&!o.sb&&o.sc==='non'){setEtat('Rien à mettre dans le PDF : coche le tableau, la liste par axe, la planche, le dépouillement, les costumes ou le scénario.');return}
   const b=$('pdf');b.disabled=true;setEtat('Création du PDF…');
   try{await libs();const doc=buildPdf(o,await pdfImages(o));const d=await use('downloads');
     if(!d){setEtat('Le PDF est prêt, mais l’enregistrement de fichiers est indisponible ici. Ouvre l’outil dans Claude pour l’exporter.');return}
@@ -2916,15 +2915,21 @@ $('app').addEventListener('keydown',e=>{if(view!=='dep'||e.key!=='Enter'||RO)ret
   // sur une tenue : ses photos ; sur la ligne du personnage : une nouvelle tenue
   $('app').addEventListener('drop',e=>{const b=box(e);if(!b)return;e.preventDefault();e.stopPropagation();off();const F=[...e.dataTransfer.files];if(b.dataset.c){cosPhotos(b.dataset.c,F);return}if(!F.some(cosIsIm)){setEtat('Glisse des images (JPEG, PNG…).');return}snap(true);const n=cosNew(b.dataset.r);touched();depKeep();cosPhotos(n.id,F)})}
 addEventListener('paste',e=>{if(view!=='dep'||!cosOn)return;const c=document.activeElement?.closest?.('.cosc'),F=[...(e.clipboardData?.files||[])].filter(cosIsIm);if(!c||!F.length)return;e.preventDefault();cosPhotos(c.dataset.c,F)});
-// PDF pour la costumière : une partie par personnage, chaque tenue avec ses photos, ses séquences et ses jours
-async function cosPdf(b){b.disabled=true;setEtat('Création du PDF…');
-  try{await libs();const doc=newPdf({compress:true,orientation:'portrait',unit:'pt',format:'a4'}),PW=doc.internal.pageSize.getWidth(),PH=doc.internal.pageSize.getHeight(),M=36,H=150,W=PW-2*M;let y=40;const ensure=h=>{if(y+h>PH-44){doc.addPage();y=40}};
-    doc.setFont('helvetica','bold');doc.setFontSize(22);doc.setTextColor(21);doc.text(tx(S.titre||'Sans titre'),M,y+16);y+=28;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(92);doc.text(tx('Costumes · '+new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})),M,y+6);y+=26;
-    for(const[k,R]of cosRoles(allNames())){const L=cosAll().filter(c=>dKey(c.r)===k);if(!L.length)continue;ensure(L[0].ph?.length?H+70:70);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(21);doc.text(tx(R.n),M,y+12);const act=(S.actors||{})[R.n];if(act){const w=doc.getTextWidth(tx(R.n)+'  ');doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(92);doc.text(tx(act),M+w,y+12)}y+=18;doc.setDrawColor(210);doc.setLineWidth(.6);doc.line(M,y,PW-M,y);y+=6;
-      for(const c of L){const G=[];for(const m of c.ph||[]){const g=await loadIm(imSrc({img:m}),900);if(g)G.push(g)}const sq=R.L.filter(x=>(c.sq||[]).includes(x.q.id)).map(x=>x.sn),nt=c.nt?doc.setFontSize(9.5)&&doc.splitTextToSize(tx(c.nt),W):[];
+// dessin des tenues, partagé par le PDF des costumes et l'export PDF général (ids : séquences choisies)
+const cosList=ids=>cosAll().filter(c=>!ids||S.seqs.every(q=>ids.includes(q.id))||(c.sq||[]).some(x=>ids.includes(x)));
+async function cosIms(IM){for(const c of cosAll())for(const[i,m]of(c.ph||[]).entries()){const g=await loadIm(imSrc({img:m}),900);if(g)IM.set('cos:'+c.id+':'+i,g)}return IM}
+function cosDraw(doc,y,IM,ids){const PW=doc.internal.pageSize.getWidth(),PH=doc.internal.pageSize.getHeight(),M=36,H=150,W=PW-2*M,T=cosList(ids),ensure=h=>{if(y+h>PH-44){doc.addPage();y=40}};
+    for(const[k,R]of cosRoles(allNames())){const L=T.filter(c=>dKey(c.r)===k);if(!L.length)continue;ensure(L[0].ph?.length?H+70:70);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(21);doc.text(tx(R.n),M,y+12);const act=(S.actors||{})[R.n];if(act){const w=doc.getTextWidth(tx(R.n)+'  ');doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(92);doc.text(tx(act),M+w,y+12)}y+=18;doc.setDrawColor(210);doc.setLineWidth(.6);doc.line(M,y,PW-M,y);y+=6;
+      for(const c of L){const G=(c.ph||[]).map((m,i)=>IM.get('cos:'+c.id+':'+i)).filter(Boolean);const sq=R.L.filter(x=>(c.sq||[]).includes(x.q.id)).map(x=>x.sn),nt=c.nt?doc.setFontSize(9.5)&&doc.splitTextToSize(tx(c.nt),W):[];
         ensure(32+nt.length*12+(G.length?H:0));doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.setTextColor(21);doc.text(tx(cosName(c)),M,y+12);const w=doc.getTextWidth(tx(cosName(c))+'   ');doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(92);doc.text(tx([c.ok?'Validée':'À valider',sq.length?'Séq. '+sq.join(', '):'',cosDays(c)].filter(Boolean).join(' · ')),M+w,y+12,{maxWidth:W-w});y+=20;
         if(nt.length){doc.setTextColor(60);doc.text(nt,M,y+8);y+=nt.length*12+2}
         let x=M;for(const g of G){let h=H,wd=g.w*h/g.h;if(wd>W){wd=W;h=wd*g.h/g.w}if(x>M&&x+wd>PW-M){x=M;y+=H+6;ensure(H)}doc.addImage(g.d,'JPEG',x,y,wd,h);x+=wd+6}y+=(G.length?H:0)+14}y+=8}
+  return y}
+// PDF pour la costumière : une partie par personnage, chaque tenue avec ses photos, ses séquences et ses jours
+async function cosPdf(b){b.disabled=true;setEtat('Création du PDF…');
+  try{await libs();const doc=newPdf({compress:true,orientation:'portrait',unit:'pt',format:'a4'}),PW=doc.internal.pageSize.getWidth(),PH=doc.internal.pageSize.getHeight(),M=36;let y=40;
+    doc.setFont('helvetica','bold');doc.setFontSize(22);doc.setTextColor(21);doc.text(tx(S.titre||'Sans titre'),M,y+16);y+=28;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(92);doc.text(tx('Costumes · '+new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})),M,y+6);y+=26;
+    cosDraw(doc,y,await cosIms(new Map()));
     const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(140);doc.text(tx((S.titre||'')+' · Costumes'),M,PH-20);doc.text(i+' / '+n,PW-M,PH-20,{align:'right'})}
     const d=await use('downloads');if(!d){setEtat('Le PDF est prêt, mais l’enregistrement de fichiers est indisponible ici. Ouvre l’outil dans Claude pour l’exporter.');return}
     await d.save({filename:'Costumes - '+((S.titre||'').replace(/[^\p{L}\p{N} _-]+/gu,'').trim()||'projet')+'.pdf',data:doc.output('blob')});setEtat('Costumes enregistrés en PDF ('+n+' page'+(n>1?'s':'')+').')}
@@ -3697,7 +3702,7 @@ async function tabExport(mode,ids){const TEL=mode==='tel',VN=TEL?'version télé
           (sc?`<details><summary>Scénario</summary><div class="tsc">${sc}</div></details>`:'')+(coh?`<details><summary>Costumes</summary><div class="tsb" style="--ar:3/4;--pc:transparent">${coh}</div><p class="thint">Touche une photo pour l’agrandir.</p></details>`:'')+(dep?`<details><summary>Dépouillement</summary><div class="tdep">${dep}</div></details>`:'')+`</details>`}
       body+=hd+(LL?`<details class="tlist"><summary>Liste des plans <small class="tcnt"></small></summary><ul class="tll">${LL}</ul></details>`:'')+sb+'</section>'}
     const ti=S.titre||'Sans titre',dt=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-    const html=`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${E(ti)} · plateau</title><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Courier+Prime&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><style>${TCSS}${document.documentElement.classList.contains('atelier')?TCSS_AT:''}</style></head><body class="${[TEL?'tel':'',TS.tc&&!TEL?'tc':'',document.documentElement.classList.contains('atelier')?'at':''].filter(Boolean).join(' ')}" data-st="${E('cisel-ok:'+ti)}" data-ti="${E(ti)}"><header class="ttop"><h1>${E(ti)}</h1><div class="tact"><button type="button" id="srm" aria-pressed="false">Mode scripte</button><button type="button" id="stc" title="Timecode : cadence, free run ou record run, synchronisation">TC</button><button type="button" id="srs">Envoyer le rapport</button><button type="button" id="tdk" aria-pressed="false" aria-label="Mode sombre" title="Mode sombre"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div><div class="tnr"><nav>${nav}${groups.length>1?'<button data-d="all">Tout</button>':''}</nav><button type="button" id="tor" aria-pressed="false" title="Plans dans l’ordre du plan de travail, ou dans l’ordre des numéros">Ordre : tournage</button></div></header><main>${body}</main><div id="zv" hidden><button id="zx" aria-label="Fermer">✕</button><div id="zc"></div></div><script type="application/json" id="sr0">${JSON.stringify(SR0).replace(/</g,'\u003c')}<\/script><script>${TJS}<\/script></body></html>`;
+    const html=`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${E(ti)} · plateau</title><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Courier+Prime&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><style>${TCSS}${TCSS_AT}</style></head><body class="${[TEL?'tel':'',TS.tc&&!TEL?'tc':'','at'].filter(Boolean).join(' ')}" data-st="${E('cisel-ok:'+ti)}" data-ti="${E(ti)}"><header class="ttop"><h1>${E(ti)}</h1><div class="tact"><button type="button" id="srm" aria-pressed="false">Mode scripte</button><button type="button" id="stc" title="Timecode : cadence, free run ou record run, synchronisation">TC</button><button type="button" id="srs">Envoyer le rapport</button><button type="button" id="tdk" aria-pressed="false" aria-label="Mode sombre" title="Mode sombre"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div><div class="tnr"><nav>${nav}${groups.length>1?'<button data-d="all">Tout</button>':''}</nav><button type="button" id="tor" aria-pressed="false" title="Plans dans l’ordre du plan de travail, ou dans l’ordre des numéros">Ordre : tournage</button></div></header><main>${body}</main><div id="zv" hidden><button id="zx" aria-label="Fermer">✕</button><div id="zc"></div></div><script type="application/json" id="sr0">${JSON.stringify(SR0).replace(/</g,'\u003c')}<\/script><script>${TJS}<\/script></body></html>`;
     const dl=await use('downloads');if(!dl){setEtat('La '+VN+' est prête, mais l’enregistrement de fichiers est indisponible ici. Ouvre l’outil dans Claude.');return}
     await dl.save({filename:(TEL?'Téléphone - ':'Plateau - ')+(ti.replace(/[^\p{L}\p{N} _-]+/gu,'').trim()||'decoupage')+(groups.length===1&&groups[0].d&&ids?' - Jour '+groups[0].d:'')+'.html',data:new Blob([html],{type:'text/html'})});setEtat(TEL?'Version téléphone enregistrée.':'Version tablette enregistrée.')}
   catch(e){console.error(e);setEtat(e?.code==='declined'?'Export annulé.':'La '+VN+' n’a pas pu être créée.')}}
@@ -4031,7 +4036,7 @@ function ftHide(){ftOn=null;if(ftEl)ftEl.hidden=true}
 function ftShow(t){const s=t.dataset.tip;if(!s){ftHide();return}if(!ftEl){ftEl=document.createElement('div');ftEl.className='ftip';ftEl.setAttribute('aria-hidden','true');document.body.appendChild(ftEl)}
   ftOn=t;ftEl.textContent=s;ftEl.style.left=ftEl.style.top='0px';ftEl.hidden=false;const Z=parseFloat(document.documentElement.style.zoom)||1,r=t.getBoundingClientRect(),fr=ftEl.getBoundingClientRect(),w=fr.width,h=fr.height;let x=r.left+r.width/2-w/2,y=r.bottom+6;
   x=Math.max(8,Math.min(x,innerWidth-w-8));if(y+h>innerHeight-8)y=r.top-h-6;ftEl.style.left=x/Z+'px';ftEl.style.top=y/Z+'px'}
-const FTS='.cosb [data-tip],.cosr [data-tip],.scp,#ani [data-tip],.dsun [data-tip],.solins [data-tip],.scnh [data-tip],.tabs [data-tip],.seqh [data-tip],#rsb [data-tip]';
+const FTS='#exp label[data-tip],.cosb [data-tip],.cosr [data-tip],.scp,#ani [data-tip],.dsun [data-tip],.solins [data-tip],.scnh [data-tip],.tabs [data-tip],.seqh [data-tip],#rsb [data-tip]';
 document.addEventListener('mouseover',e=>{const t=e.target.closest?.(FTS);if(t!==ftOn){if(t)ftShow(t);else ftHide()}});
 document.addEventListener('focusin',e=>{const t=e.target.closest?.(FTS);if(t&&t.matches(':focus-visible'))ftShow(t);else if(ftOn)ftHide()});
 document.addEventListener('mousedown',ftHide,true);window.addEventListener('scroll',ftHide,true);
@@ -4107,11 +4112,11 @@ function srchBar(){let b=$('srchNav');if(!b){document.body.insertAdjacentHTML('b
 document.addEventListener('keydown',e=>{const b=$('srchNav');if(!b||b.hidden)return;if(e.key==='F3'){e.preventDefault();const j=srchCur+(e.shiftKey?-1:1);if(j>=0&&j<srchL.length)srchGo(j)}else if(e.key==='Escape'&&![...document.querySelectorAll('[role=dialog]')].some(d=>d.offsetParent))b.hidden=true});
 // Paramètres › Affichage : taille du texte et thème (gardés sur cet ordinateur)
 const APZ={s:.9,m:1,l:1.12};
-function apprSet(){let z='m',th='',st='atelier';try{z=localStorage.getItem('cisel-zoom')||'m';th=localStorage.getItem('cisel-theme')||'';const v=localStorage.getItem('cisel-style');st=v===null?'atelier':(v||'classique')}catch(e){}const H=document.documentElement,at=st==='atelier';H.style.zoom=APZ[z]&&z!=='m'?APZ[z]:'';H.classList.toggle('dark',th==='dark'&&!at);H.classList.toggle('atelier',at);H.classList.toggle('nuit',at&&th==='dark');return{z,th,st}}
+function apprSet(){let z='m',th='';try{z=localStorage.getItem('cisel-zoom')||'m';th=localStorage.getItem('cisel-theme')||'';localStorage.removeItem('cisel-style')}catch(e){}const H=document.documentElement;H.style.zoom=APZ[z]&&z!=='m'?APZ[z]:'';H.classList.add('atelier');H.classList.toggle('nuit',th==='dark');return{z,th}}
 apprSet();
-function apprHtml(){const{z,th,st}=apprSet(),seg=(k,cur,L)=>'<div class="prseg" role="group">'+L.map(([v,l])=>'<button type="button" data-'+k+'="'+v+'" aria-pressed="'+(v===cur)+'">'+l+'</button>').join('')+'</div>';
-  return'<h5>Taille du texte</h5>'+seg('tz',z,[['s','Petite'],['m','Normale'],['l','Grande']])+'<h5>Style</h5>'+seg('st',st,[['classique','Classique'],['atelier','Atelier']])+'<h5>Thème</h5>'+seg('th',th||'light',[['light','Clair'],['dark','Sombre']])}
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-tz],[data-th],[data-st]');if(!b||!b.closest('#prm'))return;try{if(b.dataset.tz)localStorage.setItem('cisel-zoom',b.dataset.tz);else if(b.dataset.st)localStorage.setItem('cisel-style',b.dataset.st==='atelier'?'atelier':'classique');else localStorage.setItem('cisel-theme',b.dataset.th==='dark'?'dark':'')}catch(x){}apprSet();b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+function apprHtml(){const{z,th}=apprSet(),seg=(k,cur,L)=>'<div class="prseg" role="group">'+L.map(([v,l])=>'<button type="button" data-'+k+'="'+v+'" aria-pressed="'+(v===cur)+'">'+l+'</button>').join('')+'</div>';
+  return'<h5>Taille du texte</h5>'+seg('tz',z,[['s','Petite'],['m','Normale'],['l','Grande']])+'<h5>Thème</h5>'+seg('th',th||'light',[['light','Clair'],['dark','Sombre']])}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-tz],[data-th]');if(!b||!b.closest('#prm'))return;try{if(b.dataset.tz)localStorage.setItem('cisel-zoom',b.dataset.tz);else localStorage.setItem('cisel-theme',b.dataset.th==='dark'?'dark':'')}catch(x){}apprSet();b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 // états vides : une phrase pour savoir quoi faire
 function postR(){try{
   if(view==='dec')document.querySelectorAll('#app .seq .grid').forEach(g=>{if(!g.querySelector('.row')&&!g.querySelector('.gemp'))g.insertAdjacentHTML('beforeend','<p class="gemp">Pas encore de plan dans cette séquence : clique sur <b>+ Nouveau plan</b> juste en dessous (touche '+esc(KK('dec','plan'))+').</p>')});
