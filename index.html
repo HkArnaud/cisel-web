@@ -423,7 +423,7 @@ fieldset.wide{grid-column:1/-1}
 .dep{margin-top:22px}
 .cosb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 0}.cosb .seg{margin:0}.cosb .ic{margin-left:auto}
 .cosr .seqh .dmeta{display:flex;gap:12px;flex-wrap:wrap}.cosm{color:inherit}.dep .seqh .dib.dall{white-space:nowrap}
-.cosr.none{margin-top:8px}.cosr.none .seqh{border-radius:6px}.cosr.none .seqh{padding-block:4px}
+.cosnb{display:none}.cosr.fold .cosnb{display:inline}.cosr[data-r] .seqh{padding-block:4px;min-height:40px;box-sizing:border-box}.cosr .seqh .ic.fold{width:22px;height:22px;min-width:0;min-height:0;padding:0}.cosr .seqh .ic.fold svg{width:14px;height:14px}.cosr.none .seqh{padding-left:42px}.cosr[data-r]{transition:margin-top .15s}.cosr[data-r].fold{margin-top:8px}.cosr[data-r]:first-of-type{margin-top:22px}.cosr.none{margin-top:8px}.cosr.none .seqh{border-radius:6px}
 .cosg{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px;padding:12px}
 .cosc{display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);outline:none}.cosc:focus{border-color:var(--mut)}.cosdrag{outline:2px dashed var(--acc);outline-offset:-2px}
 .cosh{display:flex;align-items:center;gap:2px}.cosh .cosn{flex:1;min-width:0;min-height:30px;padding:2px 6px;border:1px solid transparent;border-radius:6px;background:none;color:var(--ink);font:600 16px "Source Sans 3",sans-serif}.cosnt{min-height:30px;padding:2px 6px;border:1px solid transparent;border-radius:6px;background:none;color:var(--ink);font:400 14px "Source Sans 3",sans-serif}.cosc input:hover,.cosc input:focus{border-color:var(--line);outline:none}
@@ -1820,7 +1820,7 @@ function deco(q){let r=(q.h||'').toUpperCase().trim().replace(/^\d+[A-Z]?[.)]?\s
 function dayInfo(list,names){let pl=0,ok=0,t=0;const who=new Set(),lieux=new Set();for(const{q}of list){const o=info(q).order;pl+=o.length;o.forEach(pid=>{if(plan(q,pid)?.ok)ok++});q.rows.forEach(r=>t+=+r.t||0);cast(q,names).forEach(n=>who.add(n));const d=deco(q);lieux.add(d.lieu)}return{pl,ok,t,who:[...who],lieux:[...lieux]}}
 const openDays=new Set();
 const dayFold=new Set(),DYKEY='decoupage-dayfold:'+location.pathname;try{(JSON.parse(localStorage.getItem(DYKEY))||[]).forEach(x=>dayFold.add(+x))}catch(e){}
-function uiSnap(){for(const id in solVB){const q=seq(id),v=solVB[id];if(q?.sol?.it?.length&&v)q.sol.vb={x:Math.round(v.x),y:Math.round(v.y),w:Math.round(v.w),h:Math.round(v.h)}}S.ui={f:[...folded].filter(id=>seq(id)),d:[...dayFold],p:[...depFold].filter(id=>seq(id))}}
+function uiSnap(){for(const id in solVB){const q=seq(id),v=solVB[id];if(q?.sol?.it?.length&&v)q.sol.vb={x:Math.round(v.x),y:Math.round(v.y),w:Math.round(v.w),h:Math.round(v.h)}}S.ui={f:[...folded].filter(id=>seq(id)),d:[...dayFold],p:[...depFold].filter(depFk)}}
 function uiApply(force){const u=S.ui;if(!u||typeof u!=='object')return;for(const[set,arr,key,num]of[[folded,u.f,FKEY],[dayFold,u.d,DYKEY,1],[depFold,u.p,DFKEY]]){if(!Array.isArray(arr))continue;let has=false;try{has=localStorage.getItem(key)!==null}catch(e){}if(has&&!force)continue;set.clear();arr.forEach(x=>set.add(num?+x:x))}
   if(force){saveFold();saveDayFold();saveDepFold()}}
 let welSkip=false;
@@ -2522,7 +2522,7 @@ function hlpBody(t){
   if(t==='start')return '<ol>'+[['Importer le scénario','Fichier › Importer un scénario (Ctrl+I) : PDF, Word, Final Draft, Fountain ou texte. Cisel trouve les séquences : vérifie la liste avant d’importer.'],
       ['Découper','Dans chaque séquence, ajoute les plans (touche '+KK('dec','plan')+') : valeur, mouvement, action, dialogue, durée. Le scénario reste à côté ('+KK('dec','sc')+') et Cisel souligne les répliques pas encore utilisées. Sélectionne une phrase du scénario pour en faire un plan.'],
       ['Storyboard','Dans la planche storyboard, ▶ lit l’animatique : chaque image reste à l’écran la durée de sa coupe. Espace : lecture et pause, flèches : coupe suivante ou précédente.'],
-      ['Costumes','Dans le Dépouillement, onglet Costumes : ajoute une tenue, glisse ou colle tes photos, puis clique sur les séquences où elle est portée. La tenue apparaît ensuite sur la feuille de service, et tu peux ajouter les costumes à l’export PDF.'],
+      ['Costumes','Dans le Dépouillement, onglet Costumes : ajoute une tenue, glisse ou colle tes photos, puis clique sur les séquences où elle est portée. La flèche réduit un personnage ; Maj+clic les réduit tous, pour n’en rouvrir qu’un. La tenue apparaît ensuite sur la feuille de service, et tu peux ajouter les costumes à l’export PDF.'],
       ['Storyboarder','Pour reprendre ou mettre à jour tes dessins, glisse '+(DK?.pathOf?'le fichier .storyboarder (ou son dossier)':'le dossier du projet Storyboarder, pas seulement le fichier .storyboarder,')+' sur la séquence, dans la planche storyboard.'],
       ['Par axe','Chaque axe une seule fois, dans l’ordre où tu les tourneras : c’est la liste du plateau.'],
       ['Plan au sol','Le décor, les personnages et les caméras de chaque séquence, avec jusqu’à 5 positions. ▶ joue les mouvements ; le bouton d’export donne une image ou une vidéo.'],
@@ -2783,9 +2783,10 @@ function depRecap(){const L=depList(),any=DEPC.some(([c])=>L[c].size);if(!any)re
   return `<details class="deprec"${depRecOpen?' open':''}><summary>Tout le film, par catégorie</summary><div class="deprg">${DEPC.filter(([c])=>L[c].size).map(([c,l])=>`<div><h5>${l}</h5><ul>${[...L[c].values()].map(e=>`<li><b>${esc(e.n)}</b>${e.k?' · '+e.k:''} <span>séq. ${e.s.join(', ')}</span></li>`).join('')}</ul></div>`).join('')}</div></details>`}
 let depRecOpen=false;const depSc=new Set();
 const depFold=new Set(),DFKEY='decoupage-depfold:'+location.pathname;try{(JSON.parse(localStorage.getItem(DFKEY))||[]).forEach(x=>depFold.add(x))}catch(e){}
-function saveDepFold(){try{localStorage.setItem(DFKEY,JSON.stringify([...depFold].filter(id=>seq(id))))}catch(e){}}
-function depFoldSec(s,fd){if(!s)return;const id=s.dataset.q,body=s.querySelector('.body'),b=s.querySelector('.fold'),n=s.querySelector('.seqh b')?.textContent||'';if(fd)depFold.add(id);else depFold.delete(id);
-  if(b){b.setAttribute('aria-expanded',!fd);b.dataset.tip=(fd?'Déplier':'Réduire')+' · Maj+clic : toutes';b.setAttribute('aria-label',(fd?'Déplier ':'Réduire ')+n.toLowerCase())}
+const depFk=id=>String(id).startsWith('r:')?cosAll().some(c=>cosFk(c.r)===id):!!seq(id);
+function saveDepFold(){try{localStorage.setItem(DFKEY,JSON.stringify([...depFold].filter(depFk)))}catch(e){}}
+function depFoldSec(s,fd){if(!s)return;const id=s.dataset.q||cosFk(s.dataset.r),tt=s.dataset.q?'toutes':'tous',body=s.querySelector('.body'),b=s.querySelector('.fold'),n=s.querySelector('.seqh b')?.textContent||'';if(fd)depFold.add(id);else depFold.delete(id);
+  if(b){b.setAttribute('aria-expanded',!fd);b.dataset.tip=(fd?'Déplier':'Réduire')+' · Maj+clic : '+tt;b.setAttribute('aria-label',(fd?'Déplier ':'Réduire ')+n.toLowerCase())}
   if(!body||calm()||!onScreen(s)){s.classList.toggle('fold',fd);return}
   s.getAnimations({subtree:true}).forEach(a=>a.cancel());
   const K=hh=>[{height:hh+'px',opacity:1},{height:'0px',opacity:0}],T={duration:DUR*.85,easing:EZ};
@@ -2861,6 +2862,8 @@ $('app').addEventListener('toggle',e=>{if(e.target.classList?.contains('deprec')
 // --- costumes : une planche de tenues par personnage (photos, séquences, note), dans le Dépouillement
 // S.cos = [{id, r: rôle, n: nom, nt: note, ok: validée, sq: [séquences], ph: [images]}]
 const COSMAX=8,cosAll=()=>Array.isArray(S.cos)?S.cos:[];let cosOn=false,cosDay=false,cosPick=null;
+// personnages réduits sur la planche : même mémoire que les séquences, avec le préfixe r:
+const cosFk=r=>'r:'+dKey(r);
 const cosGet=id=>cosAll().find(c=>c.id===id);
 function cosRoles(names){const m=new Map();S.seqs.forEach((q,i)=>{for(const n of depRoles(q,names)){const k=dKey(n);if(!m.has(k))m.set(k,{n,L:[]});m.get(k).L.push({q,sn:SQN(q,i)})}});
   // rôle ajouté à la main (figurant, doublure…) : toutes les séquences sont proposées
@@ -2878,13 +2881,13 @@ function cosCard(c,R){const ph=c.ph||[],n=esc(cosName(c)),sq=c.sq||[],d=cosDays(
     <input class="cosnt cosc-f" data-cf="nt" data-k="cos:${c.id}:nt" value="${esc(c.nt||'')}" placeholder="Note" aria-label="Note sur la tenue"></div>`}
 function cosHtml(names){const M=cosRoles(names);if(cosDay&&cosAll().length&&S.seqs.some(q=>q.j>0))return cosDayHtml(M);
   return `${cosAll().length?'':'<p class="note">Ajoute une tenue à un personnage, glisse tes photos dessus, puis clique sur les séquences où il la porte.</p>'}${[...M].map(([k,R])=>{const L=cosAll().filter(c=>dKey(c.r)===k),act=(S.actors||{})[R.n]||'',mi=L.length&&!R.free?R.L.filter(({q})=>!L.some(c=>(c.sq||[]).includes(q.id))).map(x=>x.sn):[];
-    return `<section class="dep cosr${L.length?'':' none'}" data-r="${esc(R.n)}"><div class="seqh"><b>${esc(R.n)}</b>${act?`<span class="h">${esc(act)}</span>`:''}<span class="dmeta">${R.free?'':R.L.length+' séq.'}${mi.length?`<span class="cosm" data-tip="Séquences où aucune tenue n’est choisie">Sans tenue : ${esc(mi.join(', '))}</span>`:''}</span><button type="button" class="dib dall" data-cos="new" aria-label="Ajouter une tenue à ${esc(R.n)}" data-tip="Ajouter une tenue">${SVG('<path d="M12 5v14M5 12h14"/>')}Tenue</button></div>${L.length?`<div class="body"><div class="cosg">${L.map(c=>cosCard(c,R)).join('')}</div></div>`:''}</section>`}).join('')}
+    const fd=depFold.has(cosFk(R.n));return `<section class="dep cosr${L.length?fd?' fold':'':' none'}" data-r="${esc(R.n)}"><div class="seqh">${L.length?`<button type="button" class="ic fold" data-cos="fold" aria-expanded="${!fd}" aria-label="${fd?'Déplier':'Réduire'} ${esc(R.n)}" data-tip="${fd?'Déplier':'Réduire'} · Maj+clic : tous">${IC.chev}</button>`:''}<b>${esc(R.n)}</b>${act?`<span class="h">${esc(act)}</span>`:''}<span class="dmeta">${R.free?'':R.L.length+' séq.'}<span class="cosnb">${L.length+' tenue'+(L.length>1?'s':'')}</span>${mi.length?`<span class="cosm" data-tip="Séquences où aucune tenue n’est choisie">Sans tenue : ${esc(mi.join(', '))}</span>`:''}</span><button type="button" class="dib dall" data-cos="new" aria-label="Ajouter une tenue à ${esc(R.n)}" data-tip="Ajouter une tenue">${SVG('<path d="M12 5v14M5 12h14"/>')}Tenue</button></div>${L.length?`<div class="body"><div class="cosg">${L.map(c=>cosCard(c,R)).join('')}</div></div>`:''}</section>`}).join('')}
     <p class="cosf"><input class="dadd" data-cosr placeholder="+ autre rôle (figurant, doublure…)" aria-label="Ajouter un rôle à la planche costumes"></p>`}
 // qui porte quoi, jour par jour
 function cosDayHtml(M){const all=S.seqs.map((q,i)=>({q,sn:SQN(q,i)})),nd=Math.max(0,...S.seqs.map(q=>q.j>0?q.j:0)),G=[];for(let d=1;d<=nd;d++){const L=byHour(all.filter(x=>x.q.j===d));if(L.length)G.push([d,L])}const un=all.filter(x=>!(x.q.j>0));if(un.length)G.push([0,un]);
   return G.map(([d,L])=>{const dt=d&&(S.days||{})[d]?.date;return `<section class="dep cosr"><div class="seqh"><b>${d?'Jour '+d:'À planifier'}</b>${dt?`<span class="h">${esc(fdate(dt))}</span>`:''}</div><div class="body">${L.map(({q,sn})=>{const W=[],no=[];for(const[,R]of M){if(!R.free&&!R.L.some(x=>x.q===q))continue;const C=cosFor(R.n,q);if(C.length)for(const c of C)W.push([R.n,c]);else if(!R.free)no.push(R.n)}
     return `<div class="cosj"><div class="cosjh"><b>${esc(sn)}</b> ${esc(q.h||'(sans en-tête)')}</div><div class="cosjl">${W.map(([r,c])=>{const s=imSrc({img:(c.ph||[])[0]});return `<button type="button" class="cost" data-cos="go" data-c="${c.id}" aria-label="${esc(r+', '+cosName(c))}" data-tip="Voir cette tenue">${s?`<img src="${esc(s)}" alt="">`:'<i></i>'}<span><b>${esc(r)}</b>${esc(cosName(c))}${c.ok?'':'<small>à valider</small>'}</span></button>`}).join('')}${no.length?`<span class="cosno">Sans tenue : ${esc(no.join(', '))}</span>`:''}</div></div>`}).join('')}</div></section>`}).join('')}
-const cosNew=r=>{const k=cosAll().filter(c=>dKey(c.r)===dKey(r)).length,c={id:uid(),r,n:'Tenue '+(k+1),sq:[],ph:[]};S.cos=[...cosAll(),c];return c};
+const cosNew=r=>{depFold.delete(cosFk(r));const k=cosAll().filter(c=>dKey(c.r)===dKey(r)).length,c={id:uid(),r,n:'Tenue '+(k+1),sq:[],ph:[]};S.cos=[...cosAll(),c];return c};
 const cosFocus=(id,s)=>{const f=document.querySelector('.cosc[data-c="'+id+'"]'+(s?' '+s:''));if(f){f.focus({preventScroll:true});f.closest('.cosc').scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'})}return f};
 const cosIsIm=f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp|gif|avif|heic|heif)$/i.test(f.name||'');
 async function cosPhotos(id,files){const F=[...files].filter(cosIsIm);if(!F.length){setEtat('Glisse des images (JPEG, PNG…).');return}const room=COSMAX-(cosGet(id)?.ph||[]).length;if(room<=0){setEtat('Cette tenue a déjà '+COSMAX+' photos.');return}
@@ -2897,8 +2900,9 @@ $('app').addEventListener('click',e=>{if(view!=='dep')return;const b=e.target.cl
   if(a==='day'){cosDay=b.dataset.v==='1';render();document.querySelector('.cosb [data-cos=day][aria-pressed=true]')?.focus({preventScroll:true});return}
   if(a==='pdf'){cosPdf(b);return}
   if(a==='new'){snap(true);const n=cosNew(b.closest('.cosr').dataset.r);touched();depKeep();cosFocus(n.id,'.cosn')?.select();return}
-  if(a==='role'){cosOn=true;cosDay=false;render();const s=[...document.querySelectorAll('.cosr')].find(x=>dKey(x.dataset.r)===dKey(b.dataset.r));s?.scrollIntoView({block:'center'});s?.querySelector('.cosc,.dall')?.focus({preventScroll:true});return}
-  if(!c)return;if(a==='go'){cosDay=false;render();cosFocus(c.id)?.scrollIntoView({block:'center'});return}
+  if(a==='fold'){const z=b.closest('.cosr'),fd=!depFold.has(cosFk(z.dataset.r));if(e.shiftKey||e.altKey){const Z=[...document.querySelectorAll('.cosr[data-r]:not(.none)')],any=Z.some(x=>!depFold.has(cosFk(x.dataset.r)));Z.forEach(x=>depFoldSec(x,any))}else depFoldSec(z,fd);saveDepFold();return}
+  if(a==='role'){depFold.delete(cosFk(b.dataset.r));cosOn=true;cosDay=false;render();const s=[...document.querySelectorAll('.cosr')].find(x=>dKey(x.dataset.r)===dKey(b.dataset.r));s?.scrollIntoView({block:'center'});s?.querySelector('.cosc,.dall')?.focus({preventScroll:true});return}
+  if(!c)return;if(a==='go'){depFold.delete(cosFk(c.r));cosDay=false;render();cosFocus(c.id)?.scrollIntoView({block:'center'});return}
   if(a==='add'){cosPick=c.id;let f=$('cosFile');if(!f){document.body.insertAdjacentHTML('beforeend','<input type="file" id="cosFile" accept="image/*" multiple hidden>');f=$('cosFile');f.onchange=()=>{if(cosPick&&f.files.length)cosPhotos(cosPick,f.files);cosPick=null}}f.value='';f.click();return}
   if(a==='zoom'){$('lbImg').src=imSrc({img:c.ph[i]});$('lbImg').alt=c.r+', '+cosName(c);$('lbCap').textContent=[c.r,cosName(c),c.nt].filter(Boolean).join(' · ');$('lb').hidden=false;$('lbNo').focus();return}
   snap(true);if(a==='ok'){if(c.ok)delete c.ok;else c.ok=1}
@@ -4336,7 +4340,7 @@ if(RO){document.documentElement.classList.add('ro');dirty=false;
   const lockF=()=>{const A=$('app');if(A){A.querySelectorAll('input,textarea').forEach(i=>{if(i.type==='checkbox'||i.type==='radio')i.disabled=true;else if(i.type!=='file')i.readOnly=true});A.querySelectorAll('select').forEach(s=>{s.disabled=true})}if($('titre'))$('titre').readOnly=true};
   new MutationObserver(lockF).observe(document.body,{childList:true,subtree:true});lockF();
   const OKA=new Set(['fold','dfold','gosol','zoom','chn','miss','fds','pdtpdf','rappdf','cmore','gorap','rapopen','rapday','rapall','rapback','rapsort','rapsw','tps']),OKS=new Set(['seq','fit','play','png','vw','vwm','lp','tk','take']),OKD=new Set(['fold','sc']);
-  document.addEventListener('click',e=>{const b=e.target.closest?.('#app [data-act],#app [data-sa],#app [data-dp],#app [data-cos]');if(!b)return;const ok=b.dataset.cos?['sw','day','pdf','role','go','zoom'].includes(b.dataset.cos):b.dataset.act?OKA.has(b.dataset.act):b.dataset.sa?OKS.has(b.dataset.sa):OKD.has(b.dataset.dp);if(!ok){e.preventDefault();e.stopImmediatePropagation()}},true);
+  document.addEventListener('click',e=>{const b=e.target.closest?.('#app [data-act],#app [data-sa],#app [data-dp],#app [data-cos]');if(!b)return;const ok=b.dataset.cos?['sw','day','pdf','role','go','zoom','fold'].includes(b.dataset.cos):b.dataset.act?OKA.has(b.dataset.act):b.dataset.sa?OKS.has(b.dataset.sa):OKD.has(b.dataset.dp);if(!ok){e.preventDefault();e.stopImmediatePropagation()}},true);
   addEventListener('keydown',e=>{const inF=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''),m=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
     if((m&&k.length===1&&'zyxvdsn'.includes(k))||(!inF&&(e.key==='Delete'||e.key==='Backspace'||(!m&&!e.altKey&&k.length===1&&!/[0-9]/.test(k))||(view==='sol'&&/^Arrow/.test(e.key))))||(e.altKey&&/^Arrow(Up|Down)$/.test(e.key))){e.preventDefault();e.stopImmediatePropagation()}},true);
   addEventListener('drop',e=>{e.preventDefault();e.stopImmediatePropagation()},true);addEventListener('dragover',e=>{e.preventDefault()},true);
