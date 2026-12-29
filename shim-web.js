@@ -1,4 +1,4 @@
-window.CISEL_APP=Object.freeze({version:"1.1.0",web:true});
+window.CISEL_APP=Object.freeze({version:"1.2.0",web:true});
 // Cisel dans le navigateur (cisel.arnaudhuck.fr/app) : ce fichier remplace l'ordinateur
 // là où l'application Windows / Mac s'en sert.
 //  - enregistrer un fichier : « Enregistrer sous » sur ordinateur, menu Partager sur tablette,
